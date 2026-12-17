@@ -35,6 +35,7 @@ function printLine(text, className = '') {
 //回首頁
 function menu() {
   gs = 0;
+  printLine("叫牌答題亡 v1.0");
   printLine("請選擇模式！");
   printLine("1：練習模式");
 }
