@@ -1,0 +1,143 @@
+class Question {
+  constructor(index, category, hand, bidding, answer) {
+    this.index = index;
+    this.category = category;
+    this.hand = hand;
+    this.bidding = bidding;
+    this.answer = answer;
+  }
+}
+var Q = [];
+Q[0] = new Question(1, "MR", "♤A93 ♡K ♢QT932 ♧JT86", "- - 1H P \n ?", "1n");
+Q[1] = new Question(2, "1o1", "♤K65 ♡A54 ♢J6 ♧KJ943", "1C P 1S P \n ?", "1n");
+var Qu = [];
+
+var x = 0;
+var combo = 0;
+var maxcombo = 0;
+var correct = 0;
+var wrong = 0;
+
+const historyDiv = document.getElementById('history');
+const cmdInput = document.getElementById('cmd-input');
+var gs = 0;
+document.body.addEventListener('click', () => cmdInput.focus());
+
+//輸出
+function printLine(text, className = '') {
+  const div = document.createElement('div');
+  div.className = 'line ' + className;
+  div.textContent = text;
+  historyDiv.appendChild(div);
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+//回首頁
+function menu() {
+  gs = 0;
+  printLine("請選擇模式！");
+  printLine("1：練習模式");
+}
+
+//印出題目
+function printQuestion() {
+  printLine("目前連擊數：" + String(combo));
+  printLine("你的手牌為 " + Qu[x].hand);
+  var biddings = Qu[x].bidding.split("\n");
+  printLine("叫牌過程為");
+  for (i = 0; i < biddings.length; i = i + 1) {
+    printLine(biddings[i]);
+  }
+  printLine("你現在要叫什麼呢？(無王請填N，PASS請填P，賭倍請填X，再賭倍請填XX，大小寫均可，輸入0可退出答題)")
+  return;
+}
+
+menu();
+
+cmdInput.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    const ip = cmdInput.value.trim();
+    if (!ip) return;
+
+    //顯示使用者剛才輸入的指令
+    printLine(`> ${ip}`);
+    cmdInput.value = '';
+    const cmd = ip.toLowerCase();
+
+    //選題目
+    if (gs == 0) {
+      if (cmd == "1") {
+        gs = 1;
+        printLine("想做些什麼題目呢？");
+        printLine("1:全部");
+        printLine("0:上一頁");
+        return;
+      }
+      else {
+        printLine("你輸入了我看不懂的東西 (#`Д´)ﾉ");
+        return;
+      }
+    }
+
+    //進入答題亡
+    if (gs == 1) {
+      if (cmd == "0") {
+        menu();
+        return
+      }
+      else if (cmd == "1") {
+        gs = 2;
+        Qu = [... Q];
+        for(i = Qu.length - 1; i > 0; i = i - 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = Qu[i];
+          Qu[i] = Qu[j];
+          Qu[j] = tmp;
+        }
+        x = 0;
+        combo = 0;
+        maxcombo = 0;
+        correct = 0;
+        wrong = 0;
+        printQuestion();
+        return;
+      }
+      else {
+        printLine("你輸入了我看不懂的東西 (#`Д´)ﾉ");
+        return;
+      }
+    }
+    
+    //答題中
+    if (gs==2) {
+      if (cmd == "0") {
+        printLine("已退出答題")
+        menu();
+        return;
+      }
+
+      if (cmd == Qu[x].answer) {
+        printLine("答對了！");
+        combo = combo + 1;
+        correct = correct + 1;
+      }
+      else {
+        printLine("答錯了！");
+        combo = 0;
+        wrong = wrong + 1;
+      }
+      maxcombo = Math.max(maxcombo, combo);
+
+      x = x + 1;
+      if (x == Qu.length) {
+        printLine(`你已經做完所有題目！當前連擊數為${combo}，最大連擊數為${maxcombo}，你在${x}題中共答對${correct}題，答錯${wrong}題。`);
+        menu();
+        return;
+      }
+      else {
+        printQuestion();
+        return;
+      }
+    }   
+  }
+});

@@ -1,0 +1,42 @@
+body {
+    background-color: #012456; /* 經典 PowerShell 藍 */
+    color: #CCCCCC;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 16px;
+    margin: 0;
+    padding: 20px;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow-y: auto;
+  }
+  #terminal {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .line {
+    margin: 4px 0;
+    line-height: 1.4;
+    word-wrap: break-word;
+  }
+  .input-line {
+    display: flex;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .prompt {
+    color: #FFFFFF;
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+  #cmd-input {
+    background: transparent;
+    border: none;
+    color: #FFFF00; /* 輸入文字帶點亮黃色更有感覺 */
+    font-family: inherit;
+    font-size: inherit;
+    outline: none;
+    flex-grow: 1;
+  }
+  .error { color: #FF5555; }
+  .success { color: #55FF55; }
+  .info { color: #55FFFF; }

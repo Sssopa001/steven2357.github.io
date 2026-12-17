@@ -1,0 +1,1853 @@
+%!TeX program = xelatex
+\documentclass[10pt]{beamer}
+\usepackage[x11names]{xcolor}
+\usetheme{Antibes}
+\usecolortheme[named=DarkSeaGreen3]{structure}
+\setbeamercolor{title in head/foot}{bg=gray}
+\usepackage{geometry}
+%\parindent=0pt
+\linespread{1.5}
+\setbeamertemplate{caption}[numbered]
+
+\setbeamertemplate{theorems}[numbered]
+\usepackage{amsmath,amsthm,amssymb,nccmath}
+\usepackage{enumerate}
+\usepackage{mathtools}
+\usepackage{physics}
+%數學配套
+
+%註解
+\usepackage{comment}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{tikz}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+%插圖
+
+\usepackage{multirow}
+\usepackage{diagbox}
+%表格
+
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\XeTeXlinebreaklocale "zh"   
+\XeTeXlinebreakskip = 0pt plus 1pt 
+\setCJKmainfont{標楷體}
+%中文配套
+
+\theoremstyle{definition}
+\newtheorem{defin}{Definition}
+\newtheorem{exe}[defin]{Exercise}
+\newtheorem{bid}[defin]{叫牌}
+\newtheorem{epl}[defin]{Example}
+
+\theoremstyle{plain}
+\newtheorem{thm}[defin]{Theorem}
+\newtheorem{lem}[defin]{Lemma}
+\newtheorem{prop}[defin]{Proposition}
+\newtheorem{cor}[defin]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem*{ans}{Answer}
+\newtheorem*{rmk}{Remark}
+\newtheorem*{ntt}{Notation}
+\newtheorem*{no}{Note}
+
+\renewcommand\qedsymbol{QED}
+
+%橋牌專用
+\newenvironment{hand}[1][0]{\begin{table}[H]\centering\caption*{\textbf{Hand #1}}\begin{tabular}{b{5pt} p{50pt}}}{\end{tabular}\end{table}}
+\newenvironment{subhand}[2]{\begin{subtable}[H]{#2\textwidth}\caption*{\textbf{#1}}\centering\begin{tabular}{r l}}{\end{tabular}\end{subtable}}
+\newenvironment{bidding}{\begin{table}[H]\centering\begin{tabular}{|m{18pt}|m{18pt}|}\hline W&E\\\hline}{\\\hline\end{tabular}\end{table}}
+\newenvironment{subbidding}[1][0.3]{\begin{subtable}[H]{#1\textwidth}\centering\begin{tabular}{|m{18pt}|m{18pt}|}\hline W&E\\\hline}{\\\hline\end{tabular}\end{subtable}}
+%\tcolorboxenvironment{hand}{colbacktitle=cyan!20!white, colback=cyan!10!white}
+%\tcolorboxenvironment{bidding}{colbacktitle=yellow!20!white, colback=yellow!10!white}
+\usepackage{txfonts}
+\newcommand{\Cs}{\textcolor{DarkOliveGreen4}{$\clubsuit$}}
+\newcommand{\Ds}{\textcolor{Goldenrod1}{$\vardiamondsuit$}}
+\newcommand{\Hs}{\textcolor{VioletRed2}{$\varheartsuit$}}
+\newcommand{\Ss}{\textcolor{DeepSkyBlue3}{$\spadesuit$}}
+
+%酷酷的自訂指令
+\newcommand{\Let}{\text{Let}}
+\newcommand{\llet}{\text{let}}
+\newcommand{\Then}{\text{Then}}
+\newcommand{\then}{\text{then}}
+
+%ref用
+\renewcommand{\thesection}{第\arabic{section}章}
+\renewcommand{\thesubsection}{\thesection 第\arabic{subsection}節}
+\renewcommand{\tablename}{}
+\renewcommand{\thetable}{表\arabic{table}}
+
+%頁碼
+\setbeamertemplate{footline}{\raisebox{5pt}{\makebox[\paperwidth]{\hfill\makebox[10pt]{\scriptsize\insertframenumber}\quad}}}
+
+\usepackage{multicol}
+
+\AtBeginSection[]
+{
+  \begin{frame}
+     \tableofcontents[sectionstyle=show/hide,hideothersubsections]
+  \end{frame}
+}
+
+\AtBeginSubsection[]
+{
+  \begin{frame}
+     \tableofcontents[sectionstyle=show/hide,subsectionstyle=show/shaded/hide]
+  \end{frame}
+}
+
+%what is this
+\makeatletter
+\beamer@tocsectionnumber=-1\relax
+\makeatother
+\setcounter{section}{-1}
+
+
+\title{清大弱自然制}
+\author{Steven Jocker}
+\date{\today}
+
+%\part
+%\chapter
+%\section
+%\subsection
+%\subsubsection
+%\paragraph
+%\subparagraph
+\begin{document}
+\frame{\titlepage}
+\begin{frame}[allowframebreaks]
+\frametitle{目錄}
+\tableofcontents
+\end{frame}
+
+\section{前言}
+
+\begin{frame}
+\frametitle{前言}
+\begin{itemize}
+    \item 沒有前言
+    \item 這本社制的目的是給已有叫牌基礎(會基本開叫、答叫、再叫、競叫等)的人一套完整且足夠使用的約定。
+    \item 較不適合固定搭檔，或是尚在初學階段的新生。
+    \item 內容中綠色為底的內容是較為基礎，且必需的內容，而紅底部分或是\textcolor{red}{紅色文字}則是可選的較為進階的內容，這些部分標題也會加上＊，使用前務必確定同伴也會。藍色字是表示該叫品是特約。
+\end{itemize}
+\end{frame}
+
+\section{開叫}
+
+\begin{frame}
+\frametitle{開叫}
+這套制度為常規的5422二蓋一。以下為一些細節：
+\begin{itemize}
+    \item 我們使用5542。不要再拿3張方塊開1\Ds 了。
+    \item 一線開叫是12-21點，拿好的10-11點的不平均牌可斟酌開叫。
+    \item 1NT開叫是15-17，2NT開叫是20-21，可以是5M332、6m322、5m422，如果有再叫困難的話可以有單張(最好是大牌)。
+    \item 在1NT、2NT開叫範圍內的5M332永遠開無王。
+    \item \textcolor{blue}{2\Cs} 開叫是非平均牌迫局，或是22+平均牌。
+\end{itemize}
+\end{frame}
+
+\section{1NT開叫}
+
+\subsection{答叫}
+
+\begin{frame}
+\frametitle{答叫}
+使用史蒂曼、傑可貝轉換、徳克薩斯轉換、簡易四門轉換。
+\begin{itemize}
+    \item \textcolor{blue}{2\Cs} ：詢問四張高花。永遠有至少一門四張高花。
+    \item \textcolor{blue}{2\Ds} ：5+\Hs，請同伴叫2\Hs 。
+    \item \textcolor{blue}{2\Hs} ：5+\Ss，請同伴叫2\Ss 。
+    \item \textcolor{blue}{2\Ss} ：6+\Cs，請同伴叫3\Cs 。
+    \item \textcolor{blue}{3\Cs} ：6+\Ds，請同伴叫3\Ds 。
+    \item 2NT：自然邀請。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{答叫}
+\begin{itemize}
+    \item \textcolor{blue}{3\Ds} ：55低花迫叫成局，至少有輕微滿貫興趣。
+    \item \textcolor{blue}{3\Hs} ：31(54)迫叫成局，至少有輕微滿貫興趣。
+    \item \textcolor{blue}{3\Ss} ：13(54)迫叫成局，至少有輕微滿貫興趣。
+    \item 4\Cs ：請不要叫這個東西。
+    \item \textcolor{blue}{4\Ds} ：6+\Hs 迫叫成局。
+    \item \textcolor{blue}{4\Hs} ：6+\Ss 迫叫成局。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{持兩門高花時的答叫}
+\begin{itemize}
+    \item 當我們持44高花以上時該如何答叫呢？\ref{t:請輸入文本}是一個整理，詳細說明將於後續章節中提到。
+\end{itemize}
+\begin{table}
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        &弱牌&邀請&迫局\\
+        \hline
+        44Ms&PASS&\textcolor{blue}{2\Cs} &\textcolor{blue}{2\Cs} \\
+        \hline
+        5M4oM&轉換到5張那門&\textcolor{blue}{2\Cs}。\textcolor{blue}{2\Ds} 後2M&\textcolor{blue}{2\Cs}。\textcolor{blue}{2\Ds} 後\textcolor{blue}{3oM}\\
+        \hline
+        55Ms&轉換到較好那門&\textcolor{blue}{2\Ds}。2\Hs 後2\Ss&\textcolor{blue}{2\Hs}。2\Ss 後3\Hs\\
+        \hline
+        \textcolor{red}{6M4oM}&轉換到6張那門&轉到6張那門&\textcolor{red}{2\Cs。2\Ds 後4M-1}\\
+        \hline
+    \end{tabular}
+    \caption{請輸入文本}
+    \label{t:請輸入文本}
+\end{table}
+\end{frame}
+
+\subsection{2\Cs 史蒂曼} \label{ss:史蒂曼}
+
+\begin{frame}
+\frametitle{2\Cs 史蒂曼(Stayman)}
+\begin{itemize}
+    \item 1NT-\textcolor{blue}{2\Cs}是史蒂曼特約，詢問開叫人的四張高花。使用這個特約保證有一門四張高花，且有邀請以上力量。
+    \item  回答為：   
+    \begin{itemize}
+        \item \textcolor{blue}{2\Ds} ：沒有四張高花。
+        \item 2\Hs ：有四張紅心。可能有四張黑桃。
+        \item 2\Ss ：有四張黑桃，永遠沒有四張紅心。
+        \item 請不要叫其他的東西。
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{開叫人無高花}
+在1NT-\textcolor{blue}{2\Cs}-\textcolor{blue}{2\Ds}後：
+\begin{itemize}
+    \item  2M：5M4oM的邀請牌。
+    \item  2NT：自然邀請。
+    \item  3m：5+m，S/T。開叫人叫花色應為有配合且有滿貫興趣的扣叫。
+    \item  \textcolor{blue}{3M}：4M5oM迫局。
+    \item  \textcolor{red}{4M-1：6M4oM迫局。}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{開叫人有高花}
+在1NT-\textcolor{blue}{2\Cs}-2M後：
+\begin{itemize}
+    \item  2NT：自然邀請。另外一門高花必定有四張。
+    \item  3m：5+m，S/T。另外一門高花必定有四張。開叫人叫花色應為有配合且有滿貫興趣的扣叫，除了1NT-\textcolor{blue}{2\Cs}-2\Hs-3m後，3\Ss 為配合黑桃。
+    \item  3M：自然邀請。
+    \item  叫另一門高花：高花配合，有滿貫興趣。
+    \item  跳叫新花：高花配合，所叫花色單缺，有滿貫興趣。請見\ref{ss:Splinter}。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{一些牌例}
+以下各牌，同伴開叫1NT，你叫\textcolor{blue}{2\Cs}，同伴叫\textcolor{blue}{2\Ds}。你現在要叫什麼？
+\begin{epl}
+\quad
+\Ss QJT9\quad
+\Hs A873\quad
+\Ds K53\quad
+\Cs 82\quad\\
+3NT。
+\end{epl}
+\begin{epl}
+\quad
+\Ss JT98\quad
+\Hs A873\quad
+\Ds K53\quad
+\Cs 82\quad\\
+2NT。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\begin{epl}
+\quad
+\Ss QJT98\quad
+\Hs AJ73\quad
+\Ds 543\quad
+\Cs 2\quad\\
+2\Ss。54高花的邀請以上力量仍然先叫史蒂曼，而非轉換。你準備加叫同伴回答的高花，或是於同伴答叫2\Ds 後叫2\Ss，表示5\Ss4\Hs 的邀請。
+\end{epl}
+\begin{epl}
+\quad
+\Ss QJT98\quad
+\Hs AK73\quad
+\Ds 543\quad
+\Cs 2\quad\\
+\textcolor{blue}{3\Hs}。與上一手牌相同，但這次你持迫局力量。此時我們約定於三線叫出4張的高花，這樣的好處是在對到53高花配合後能由同伴當莊。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\begin{rmk}
+也有些人約定持邀請力量54高花時，於二線叫出較短的一門高花，原因同樣為對到53配合時可由同伴當莊。然而，這樣做的缺點是在1NT-\textcolor{blue}{2\Cs}-\textcolor{blue}{2\Ds}-\textcolor{blue}{2\Ss}(=4\Ss5\Hs INV)後，若有53紅心配合必須打3\Hs 而非2\Hs。我們在二線上不採用此約定。
+\end{rmk}
+\begin{epl}
+\quad
+\Ss A753\quad
+\Hs A73\quad
+\Ds KQJ43\quad
+\Cs 2\quad\\
+3\Ds。4高5低迫局(並至少有輕微滿貫興趣)的標準叫法是先叫史蒂曼，如果沒對到高花則在三線叫出自己的低花。同伴如果沒配合會叫3NT，若有配合且牌不錯，可扣叫新花色。
+\end{epl}
+\end{frame}
+
+{
+\setbeamercolor{palette primary}{bg=LightPink1}
+\setbeamercolor{palette secondary}{bg=LightPink2}
+\setbeamercolor{palette tertiary}{bg=LightPink3}
+\setbeamercolor{title in head/foot}{bg=LightPink4}
+\setbeamercolor{itemize item}{fg=LightPink1}
+\setbeamercolor{block title}{bg=LightPink3}
+\begin{frame}
+\begin{rmk}
+\quad
+\Ss KT95\quad
+\Hs AKT643\quad
+\Ds 53\quad
+\Cs 2\quad\\
+拿這手牌，同伴開叫1NT。當然可以使用德克薩斯轉換(見\ref{ss:德克薩斯轉換})叫\textcolor{blue}{4\Ds}，之後再進行滿貫試探。只不過，如果要打滿貫合約的話，若有一門44配合，另一門62或63配合，經常是以44配合那門當王牌比較理想。例如對到以下這牌：\\
+\quad
+\Ss AQ95\quad
+\Hs Q72\quad
+\Ds A64\quad
+\Cs KQ5\quad\\
+6\Ss 將會是比6\Hs 好的合約。因此，我們可以先叫史蒂曼來優先尋找44配合，若沒有對到，再使用德克薩斯轉換。\\
+然而，這個約定使用的頻率相當低，必須是64高花且有輕微滿貫興趣的牌(若只是要打成局的話，因為王牌控制問題通常以62或63配合那門當王牌較好)，且對到同伴44高花才會贏牌。因此，不使用這個特約也無傷大雅。
+\end{rmk}
+\end{frame}
+}
+
+\begin{frame}
+以下各牌，同伴開叫1NT，你叫\textcolor{blue}{2\Cs}，同伴叫2\Hs。你現在要叫什麼？
+\begin{epl}
+\quad
+\Ss QJT9\quad
+\Hs A8\quad
+\Ds K53\quad
+\Cs 8542\quad\\
+3NT。使用史蒂曼特約保證有一門四張高花。既然我們沒有加叫紅心，就應該有四張黑桃。同伴知道這個訊息後，如果有四張黑桃就應該會改成4\Ss。
+\end{epl}
+\begin{epl}
+\quad
+\Ss A753\quad
+\Hs A73\quad
+\Ds KQJ43\quad
+\Cs 2\quad\\
+3\Ds。這樣的叫法表示4\Ss5\Ds 的好牌，且至少有輕微滿貫興趣。同伴之後可以叫3\Ss 表示黑桃配合，叫新花表示方塊配合且有些許滿貫興趣，或是叫3NT表示沒有興趣。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\begin{epl}
+\quad
+\Ss AJ\quad
+\Hs AK86\quad
+\Ds 985\quad
+\Cs KQ42\quad\\
+\textcolor{blue}{2\Ss}。叫另一門高花表示高花配合且有滿貫興趣。我們可以聽到同伴是否有方塊控制，來決定是否叫滿貫。(請參見\ref{s:滿貫叫牌}。)
+\end{epl}
+\begin{rmk}
+請注意1NT-\textcolor{blue}{2\Cs}-2\Hs-4NT是計量邀請，而非RKCB。
+\end{rmk}
+\begin{epl}
+\quad
+\Ss A75\quad
+\Hs AK86\quad
+\Ds Q7543\quad
+\Cs 2\quad\\
+4\Cs。這手牌點雖不多，但同伴只要梅花沒浪費即可能有滿貫，因此我們叫出紅心配合與單張梅花，同伴拿合適的牌時可以直接RKCB或是扣叫，梅花上浪費力量較多時可叫回4\Hs。請參見\ref{ss:Splinter}。
+\end{epl}
+\end{frame}
+
+{
+\setbeamercolor{palette primary}{bg=LightPink1}
+\setbeamercolor{palette secondary}{bg=LightPink2}
+\setbeamercolor{palette tertiary}{bg=LightPink3}
+\setbeamercolor{title in head/foot}{bg=LightPink4}
+\setbeamercolor{itemize item}{fg=LightPink1}
+\setbeamercolor{block title}{bg=LightPink3}
+\begin{frame}
+\frametitle{＊垃圾史蒂曼與兩高版垃圾史蒂曼}
+\begin{itemize}
+    \item 有些時候，我們可以破例拿不到邀請的牌叫史蒂曼。但是開叫人務必清楚有這個可能性(如有使用這個特約的話)，避免錯估力量而殺到對方鐵打的合約。以下是一些例子。
+\end{itemize}
+\begin{epl}
+\quad
+\Ss 9432\quad
+\Hs 8543\quad
+\Ds 7653\quad
+\Cs 2\quad\\
+同伴開叫1NT。我們拿這手牌的時候，十分清楚1NT合約不會有什麼好下場。因此，我們可以技術性叫\textcolor{blue}{2\Cs}，並且打算PASS同伴的任何一個回答。這個特約(垃圾史蒂曼，英文是Garbage Stayman)通常用於短梅花的弱牌，如4450、4441、4351、3451等。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\frametitle{＊垃圾史蒂曼與兩高版垃圾史蒂曼}
+\begin{epl}
+\quad
+\Ss 9432\quad
+\Hs 86543\quad
+\Ds 765\quad
+\Cs 2\quad\\
+這是垃圾史蒂曼的延伸(英文叫Crawling Stayman)。我們叫史蒂曼，並打算PASS同伴的高花回答，又或是將\textcolor{blue}{2\Ds}改為2\Hs。這個特約通常用於兩高的弱牌，且紅心不短於黑桃(這是因為同伴兩高等長時會選擇紅心)。注意這個如果使用這個特約的話，5\Hs4\Ss 邀請牌將無法叫出，必須叫成44高花邀請，或是將黑桃藏起來。
+\end{epl}
+\end{frame}
+}
+
+\subsection{傑可貝轉換} \label{ss:傑可貝轉換}
+
+\begin{frame}
+\frametitle{2\Ds、2\Hs 傑可貝轉換(Jacoby Transfer)}
+\begin{itemize}
+    \item 1NT-\textcolor{blue}{2\Ds}/\textcolor{blue}{2\Hs}是傑可貝轉換，表示有5張以上的紅心/黑桃，請同伴叫2\Hs/2\Ss。請與\ref{ss:德克薩斯轉換}德克薩斯轉換比較。
+    \item 持55兩高時，邀請牌先叫\textcolor{blue}{2\Ds}，同伴叫2\Hs 後再叫2\Ss。迫叫成局的牌則先叫\textcolor{blue}{2\Hs}，同伴叫2\Ss 後再叫3\Hs。
+    \item 持54兩高邀請以上時則先叫史蒂曼(見\ref{ss:史蒂曼})。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{2\Ds、2\Hs 傑可貝轉換(Jacoby Transfer)}
+\begin{itemize}
+    \item 轉換以後，在三線叫低花是表示4張以上，迫叫成局，且至少有輕微滿貫興趣。開叫人可以加叫高花表示支持，扣叫新花色表示支持低花且有些許滿貫興趣，或是叫3NT表示高花沒配合，且沒有滿貫興趣。
+    \item 轉換以後，跳叫新花色是表示原高花有6張以上，所叫花色單張或缺門，有滿貫興趣。
+    \item 轉換以後，跳叫4NT是計量邀請。
+    \item 轉換以後，跳叫四線原花，是表示原高花六張以上，且有輕微滿貫興趣。開叫人在拿適合的牌時可以做滿貫試探。
+\end{itemize}
+\end{frame}
+
+{
+\setbeamercolor{palette primary}{bg=LightPink1}
+\setbeamercolor{palette secondary}{bg=LightPink2}
+\setbeamercolor{palette tertiary}{bg=LightPink3}
+\setbeamercolor{title in head/foot}{bg=LightPink4}
+\setbeamercolor{itemize item}{fg=LightPink1}
+\setbeamercolor{block title}{bg=LightPink3}
+\begin{frame}
+\frametitle{＊超級支持}
+一個常見(且不錯用)的約定是當開叫1NT，同伴叫傑可貝轉換2M-1，而自己持有四張支持時且持高限點力時，接受轉換時跳叫一線，即叫3M。更進階一點，可以約定為持有四張支持時且持低限點力時叫3M，而持有四張支持時且持高限點力時叫2NT(後續答叫人3M-1是再轉換)。這樣子做有兩個好處：其一是同伴可能拿邀請的邊緣牌，原本打算放棄邀請而在二線束叫，但是在聽到我們有四張支持且高限點力時，便足夠叫成局。其二是根據總墩數定律，兩人聯手有九張王牌配合時，三線王牌通常是個好合約。超級支持可以迅速抬高叫牌線位，從而阻止敵方加入叫牌，或是在低線位進行平衡。
+\end{frame}
+
+\begin{frame}
+\frametitle{＊超級支持}
+\begin{rmk}
+有些人約定細節非常多的超級支持，例如叫花色表示該門雙張，叫無王表示4333。這種約定當然有贏牌，答叫人獲得更多牌情後可以更精準地叫大小滿貫，但是我認為贏牌實在是過於罕見。相反的，額外報出來的牌情更有可能是在主打成局或是部分合約時，給予防家情報，從而減低防禦難度。因此我們目前不打算採用此約定。
+\end{rmk}
+\end{frame}
+}
+
+\subsection{德克薩斯轉換} \label{ss:德克薩斯轉換}
+
+\begin{frame}
+\frametitle{4\Ds、\Hs 德克薩斯轉換(Texas Transfer)}
+\begin{itemize}
+\item 1NT-\textcolor{blue}{4\Ds}/\textcolor{blue}{4\Hs}是德克薩斯轉換，表示有6張以上的紅心/黑桃，請同伴叫4\Hs/4\Ss，確定以這一門花色為王牌。請與\ref{ss:傑可貝轉換}傑可貝轉換比較。
+\item 轉換之後，叫4NT是RKCB(見\ref{ss:RKCB})。
+\item 下頁\ref{t:六張以上高花時的叫牌計畫}是當拿六張以上高花時(假設沒有第二門四張牌組)，不同手牌強度的叫牌計畫。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{六張以上高花時的叫牌計畫}
+\begin{table}
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        弱牌&2M-1轉換後PASS\\
+        \hline
+        邀請&2M-1轉換後叫3M\\
+        \hline
+        迫局，無滿貫興趣&4M-1轉換後PASS\\
+        \hline
+        輕微滿貫興趣&2M-1轉換後叫4M\\
+        \hline
+        強烈滿貫興趣&4M-1轉換後滿貫試探\\
+        \hline
+    \end{tabular}
+    \caption{六張以上高花時的叫牌計畫}
+    \label{t:六張以上高花時的叫牌計畫}
+\end{table}
+\end{frame}
+
+\begin{frame}
+\frametitle{一些牌例}
+以下各牌，同伴開叫1NT。你的叫牌計畫是什麼？
+\begin{epl}
+\quad
+\Ss QT985\quad
+\Hs AJ873\quad
+\Ds 3\quad
+\Cs 82\quad\\
+\textcolor{blue}{2\Ds}，準備於2\Hs 後叫2\Ss，表示55高花邀請。
+\end{epl}
+\begin{epl}
+\quad
+\Ss AQT95\quad
+\Hs AJ873\quad
+\Ds 3\quad
+\Cs 82\quad\\
+\textcolor{blue}{2\Hs}，準備於2\Ss 後叫3\Hs，表示55高花迫局。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\begin{epl}
+\quad
+\Ss AQT985\quad
+\Hs AJ8\quad
+\Ds 3\quad
+\Cs 872\quad\\
+\textcolor{blue}{2\Hs}，準備於2\Ss 後叫4\Ds，表示六張以上黑桃，方塊單缺，並有滿貫興趣。
+\end{epl}
+\begin{epl} \label{epl:a}
+\quad
+\Ss KQT985\quad
+\Hs KQ8\quad
+\Ds A3\quad
+\Cs 87\quad\\
+\textcolor{blue}{2\Hs}，準備於2\Ss 後叫4\Ss。這手牌我們需要同伴的關鍵張以及控制，例如\\
+\quad
+\Ss Axx\quad
+\Hs Axx\quad
+\Ds Kxx\quad
+\Cs KQxx\quad\\
+等。先叫二線轉換，同伴接受轉換後加到四線，正是表示這一種牌，同伴如果拿合適的牌將可叫上滿貫。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\begin{epl}
+\quad
+\Ss KQT52\quad
+\Hs AJ4\quad
+\Ds K752\quad
+\Cs 8\quad\\
+\textcolor{blue}{2\Hs}，準備於2\Ss 後叫3\Ds，表示五張以上黑桃，四張以上方塊，至少有輕微滿貫興趣。同伴可以在有黑桃支持時叫3\Ss，有方塊支持且有一定滿貫興趣時扣叫新花色，或是沒有黑桃支持且無滿貫興趣時叫3NT。
+\end{epl}
+\begin{epl}
+\quad
+\Ss 6\quad
+\Hs AK873\quad
+\Ds AQ942\quad
+\Cs 87\quad\\
+\textcolor{blue}{2\Ds}，準備於2\Hs 後叫3\Ds。類似上一手牌，但是這回我們打算在同伴叫3NT後繼續叫4\Ds，表示55的好牌(此時同伴叫4NT應為兩門牌都沒配合，而非RKCB，配合低花應扣叫)。這手牌的強度足以讓我們主動越過3NT做進一步的滿貫試探。
+\end{epl}
+\end{frame}
+
+\subsection{低花轉換}
+
+\begin{frame}
+\frametitle{低花轉換}
+\begin{itemize}
+\item 1NT-\textcolor{blue}{2\Ss}/\textcolor{blue}{3\Cs}是低花轉換叫，表示有6張以上梅花/方塊，希望同伴叫3\Cs/3\Ds。答叫人可以是弱牌想打三線低花，或是迫叫成局的牌。
+\begin{rmk}
+注意：長低花邀請牌請不要使用轉換叫。這套約定的缺點是無法叫出長低花邀請，必須在束叫三線低花、叫成平均邀請、直接叫成局當中選一個。
+\end{rmk}
+\item 開叫人接受轉換後，答叫人PASS為弱牌束叫，再叫花色為短門有滿貫興趣，叫3NT為沒有短門的輕微滿貫興趣，加叫到四線則表示沒有短門而有強烈滿貫興趣。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{一些牌例}
+以下各牌，同伴開叫1NT，你叫\textcolor{blue}{3\Cs}轉換到方塊。在同伴叫3\Ds 後，你現在要叫什麼？
+\begin{epl}
+\quad
+\Ss 853\quad
+\Hs 7\quad
+\Ds 765432\quad
+\Cs 832\quad\\
+PASS。在沒有點的情況下，3\Ds 合約肯定比1NT還要好打。 
+\end{epl}
+\begin{epl}
+\quad
+\Ss 5\quad
+\Hs QJ6\quad
+\Ds AQT943\quad
+\Cs A53\quad\\
+\textcolor{blue}{3\Ss}。同伴只要在黑桃上沒有浪費力量，就非常容易有滿貫。叫3\Ss 是表示黑桃短門且有滿貫興趣，同伴如果黑桃浪費很多力量可以叫3NT，若是沒有浪費的話即可扣叫來試探滿貫。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\begin{epl}
+\quad
+\Ss 86\quad
+\Hs KQ3\quad
+\Ds AKT432\quad
+\Cs Q2\quad\\
+3NT。類似Example \ref{epl:a}，同伴如果拿足夠多控制與關鍵張就可以有滿貫。
+\end{epl}
+\begin{epl}
+\quad
+\Ss 86\quad
+\Hs KT3\quad
+\Ds AKQ432\quad
+\Cs A2\quad\\
+\textcolor{blue}{4\Ds}。這牌與上一牌類似，但是這牌我們只需要同伴的黑桃控制即可有滿貫，因此我們叫4\Ds，表示非常有滿貫興趣，請同伴扣叫控制。見\ref{ss:控制力叫牌}。
+\end{epl}
+\end{frame}
+
+\subsection{＊進階四門轉換與傀儡史蒂曼}
+
+{
+\setbeamercolor{palette primary}{bg=LightPink1}
+\setbeamercolor{palette secondary}{bg=LightPink2}
+\setbeamercolor{palette tertiary}{bg=LightPink3}
+\setbeamercolor{title in head/foot}{bg=LightPink4}
+\setbeamercolor{itemize item}{fg=LightPink1}
+\setbeamercolor{itemize subitem}{fg=LightPink1}
+\setbeamercolor{block title}{bg=LightPink3}
+\begin{frame}
+\frametitle{＊進階四門轉換}
+相當建議在熟悉基礎版四門轉換後，改使用這個較為進階版本的四門轉換。在這個版本中，2\Ss 同樣為轉換到梅花，但是答叫人並不永遠叫3\Cs。請見以下，在1NT開叫後：
+\begin{itemize}
+    \item \textcolor{blue}{2\Ss} 為接近平均牌邀請(原本叫2NT的牌)，或是6張以上梅花的弱牌或迫叫成局。隨後開叫人回答：
+    \begin{itemize}
+        \item \textcolor{blue}{2NT}：低限牌力。
+        \item \textcolor{blue}{3\Cs}：高限牌力。
+    \end{itemize}
+    \item 隨後，答叫人叫牌如下：
+    \begin{itemize}
+        \item 若答叫人為接近平均牌邀請，可於\textcolor{blue}{2NT}後PASS，於\textcolor{blue}{3\Cs} 後叫3NT。
+        \item 若答叫人為梅花弱牌，可於\textcolor{blue}{2NT}後叫3\Cs，於\textcolor{blue}{3\Cs} 後PASS。
+        \item 若答叫人為梅花迫叫成局，可於\textcolor{blue}{2NT}或\textcolor{blue}{3\Cs} 後叫原本會叫的叫品。
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{＊進階四門轉換}
+注意在1NT-\textcolor{blue}{2\Ss}-\textcolor{blue}{3\Cs}後，3NT為要打，而原本輕微滿貫興趣的牌就只好叫4\Cs 了。若是有強烈滿貫興趣可於\textcolor{blue}{3\Cs}後扣叫四線新花。\\
+有了這個約定，1NT-2NT就空下來了，可以當作傀儡史蒂曼(Puppet Stayman)使用。請見下一頁。
+\end{frame}
+
+\begin{frame}
+\frametitle{＊傀儡史蒂曼}
+傀儡史蒂曼(Puppet Stayman)用法如下：當我們有一門四張高花且非4333牌型時，我們會使用史蒂曼特約來詢問開叫人的四張高花。當我們持有一門三張高花時，我們也可以使用類似的方法詢問開叫人是否有五張高花。詳述如下，在1NT開叫後：
+\begin{itemize}
+    \item \textcolor{blue}{2NT}是詢問同伴是否有五張高花。答叫人應有迫局力量，且至少有一門四張高花，但非兩門四張高花。典型牌型為有一門三張高花、有一門四張高花、33高花、34高花等。
+    \item 開叫人回答如下：
+    \begin{itemize}
+        \item \textcolor{blue}{3\Cs}：沒有五張高花。
+        \item 3\Hs：5張\Hs。
+        \item 3\Ss：5張\Ss。
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{＊傀儡史蒂曼}
+\begin{itemize}
+    \item 在1NT-\textcolor{blue}{2NT}-\textcolor{blue}{3\Cs}後，答叫人叫3\Hs、3\Ss 是表示另一門高花有四張。同伴如有配合便加叫，沒配合則叫3NT。
+\end{itemize}
+\begin{rmk}
+    也可以再更進一步，約定持53高花時也使用Puppet Stayman(而非轉換)，而在1NT-\textcolor{blue}{2NT}-\textcolor{blue}{3\Cs}後，以\textcolor{blue}{3\Ds}詢問同伴的三張高花(同時表示自己是53高花)，同伴有便叫出，沒有則叫3NT。例如以下這副牌：\\
+    開叫人：\quad
+    \Ss Ax\quad
+    \Hs KQJxx\quad
+    \Ds Kxx\quad
+    \Cs Kxx\quad\\
+    答叫人：\quad
+    \Ss KJxxx\quad
+    \Hs xxx\quad
+    \Ds Axx\quad
+    \Cs Qx\quad\\
+    使用常規轉換，叫序為1NT-\textcolor{blue}{2\Hs}-2\Ss-3NT，53紅心便對不到了。若使用延伸版傀儡史蒂曼，叫序為1NT-\textcolor{blue}{2NT}-3\Hs-4\Hs，即可找到紅心配合。若開叫人無五張高花，仍可使用\textcolor{blue}{3\Ds}來對53黑桃。
+\end{rmk}
+\end{frame}
+
+\begin{frame}
+\begin{rmk}
+    當有了1NT-\textcolor{blue}{2NT}是Puppet Stayman後，只有一門四張高花的迫叫成局牌也可以使用\textcolor{blue}{2NT}，而非\textcolor{blue}{2\Cs}普通史蒂曼。這麼做的好處是可以隱藏開叫人的牌情。考慮以下兩個叫續：\\
+    \begin{enumerate}
+        \item 1NT-\textcolor{blue}{2\Cs}-2\Ds(或2\Ss)-3NT
+        \item 1NT-\textcolor{blue}{2NT}-3\Cs-3\Ss(=4張\Hs)-3NT
+    \end{enumerate}
+    叫序(1)中，敵方知道了開叫人兩門高花上面的情況，而叫序(2)中，敵方只知道開叫人沒有5張黑桃、沒有4張紅心，並不知道開叫人是否有4張黑桃。通過類似的比較可以得知，當開叫人持五張高花時傀儡史蒂曼會透漏較多情報，對到高花配合時兩者相等，而其他情況均為普通史蒂曼透漏較多情報，故相比之下使用傀儡史蒂曼更好一些。
+\end{rmk}
+\end{frame}
+
+}
+
+\subsection{被插叫之後續}
+
+\begin{frame}
+\frametitle{1NT被賭倍}
+1NT的賭倍有兩種常見的約定。一種是力量類型(保證特定力量，通常為15+之類的，與牌型無關)，另一種為特約類型(保證特定牌型，如5低4高、1低或2高等)。
+\begin{itemize}
+    \item 當對方為特約賭倍時較為簡單，只需要無視賭倍照原來約定叫牌即可，多出來的再賭倍為迫叫成局力量之平均牌。
+    \item 若敵方為力量賭倍時，此時如果我們有力量(通常約5點以上)並認為1NTX是個不錯的合約，就可以PASS。除此之外，叫牌都是表示不接受打1NTX的弱牌，有一門五張牌組或是有兩門四張牌組(在點力不足時，打二線王牌43或44配合通常較1NT好)。請見下頁。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{1NT被力量賭倍}
+\begin{itemize}
+    \item 在1NT被力量賭倍後：
+    \begin{itemize}
+        \item XX：有某一門五張以上牌組，請開叫人叫2\Cs。隨後答叫人是梅花牌組就PASS，否則就叫出自己的牌組。
+        \item \textcolor{blue}{2\Cs}：\Cs 與更高一門花色44。後續開叫人叫2\Ds 是請答叫人叫出第二門。
+        \item \textcolor{blue}{2\Ds}：\Ds 與更高一門花色44。後續開叫人叫2\Hs 是請答叫人叫出第二門。
+        \item \textcolor{blue}{2\Hs}：\Hs 與更高一門花色44(意思就是兩高44)。
+        \item 三線以上花色：要打。
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{一些牌例}
+以下各牌，同伴開叫1NT，右敵家賭倍表示為力量。你現在要叫什麼？
+\begin{epl}
+\quad
+\Ss 52\quad
+\Hs 753\quad
+\Ds 65432\quad
+\Cs 972\quad\\
+XX。這手牌很明顯1NTX不會是一個好合約，並且我們有五張牌組，因此可以XX請同伴叫2\Cs，然後改為2\Ds。
+\end{epl}
+
+\begin{epl}
+\quad
+\Ss 5432\quad
+\Hs 753\quad
+\Ds 6542\quad
+\Cs 92\quad\\
+2\Ds。類似上一手牌，這次我們有兩門四張牌組，因此可以叫2\Ds，同伴如不喜歡方塊可以叫2\Hs 請我們叫出高花。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\frametitle{1NT被蓋叫二線花色}
+這裡主要描述敵方插叫為自然叫品時的應對措施。當對方插叫為人為叫品時原則不變。\\
+為了說明，假設1NT之後下家蓋叫2\Ss。此時，當我們有牌組時(以方塊為舉例)，我們既希望能叫出在三線競叫的牌，也希望能叫出自然牌組迫叫成局的牌。然而，如果我們兩種牌都選擇叫3\Ds，同伴便無法區分我們的強度。為此，我們犧牲了自然2NT來解決這個問題，請見下頁。
+\end{frame}
+
+\begin{frame} \label{1NT被蓋叫二線花色}
+\frametitle{1NT被蓋叫二線花色}
+當1NT下家作二線蓋叫後：
+\begin{itemize}
+    \item 賭倍是迫伴賭倍。(請見\ref{ss:迫伴賭倍})
+    \item 叫二線花色是自然要打。
+    \item 叫三線花色是自然迫叫成局。
+    \item 在三線扣叫對方花色是迫叫成局，詢問同伴是否有四張高花(如蓋叫為高花則為詢問同伴另一門高花是否有四張)。
+    \item 叫2NT是強制同伴叫3\Cs，有可能是要打低於對方花色的三線合約或是高於對方花色的邀請。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{1NT被蓋叫二線花色}
+\begin{table}
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        &低於敵方花色&高於敵方花色&詢問四張高花\\
+        \hline
+        弱牌&2NT後叫出花色&在二線叫出花色&無法叫出\\
+        \hline
+        邀請&無法叫出&2NT後叫出花色&無法叫出\\
+        \hline
+        迫局&在三線叫出花色&在三線叫出花色&在三線扣叫敵方花色\\
+        \hline
+    \end{tabular}
+    \caption{請輸入文本2}
+    \label{t:請輸入文本2}
+\end{table}
+\end{frame}
+
+\begin{frame}
+\frametitle{1NT被蓋叫二線花色}
+例如在1NT-(2\Hs)之後：
+\begin{itemize}
+    \item 2\Ss：就是要打這個合約。
+    \item 3\Cs,3\Ds,3\Ss：自然牌組，迫叫成局。
+    \item 3\Hs：迫叫成局，詢問同伴是否有四張黑桃。
+    \item 2NT轉換到3\Cs 後：
+    \begin{itemize}
+        \item PASS,3\Ds：要打這個合約。
+        \item 3\Ss：自然牌組，邀請。
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{一些牌例}
+從以下牌例可以看出這個特約的好處。以下各牌，同伴開叫1NT，右敵家蓋叫2\Hs。你現在要叫什麼？
+\begin{epl}
+\quad
+\Ss 852\quad
+\Hs 7\quad
+\Ds AKJT98\quad
+\Cs 972\quad\\
+3\Ds。有迫叫成局力量，可直接於三線叫出牌組。
+\end{epl}
+\begin{epl}
+\quad
+\Ss 852\quad
+\Hs 7\quad
+\Ds KJT985\quad
+\Cs 972\quad\\
+2NT轉3\Cs，接著叫3\Ds。持這手牌我們並不想叫成局，但搶3\Ds 似乎不錯。因此我們先叫2NT轉到3\Cs 後叫3\Ds，來表示要束叫。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\begin{epl}
+\quad
+\Ss A852\quad
+\Hs A7\quad
+\Ds KT98\quad
+\Cs 972\quad\\
+3\Hs。詢問同伴是否有四張黑桃，如有就打4\Ss，沒有就打3NT。
+\end{epl}
+\begin{epl}
+\quad
+\Ss A86532\quad
+\Hs 743\quad
+\Ds 75\quad
+\Cs 92\quad\\
+2\Ss。此牌我們只想搶2\Ss 來打，花色比敵方高時直接在二線叫出即可。
+\end{epl}
+\begin{rmk}
+在敵方插叫後，德克薩斯轉換仍有用，傑可貝轉換與低花轉換則無。
+\end{rmk}
+\end{frame}
+
+{
+\setbeamercolor{palette primary}{bg=LightPink1}
+\setbeamercolor{palette secondary}{bg=LightPink2}
+\setbeamercolor{palette tertiary}{bg=LightPink3}
+\setbeamercolor{title in head/foot}{bg=LightPink4}
+\setbeamercolor{itemize item}{fg=LightPink1}
+\setbeamercolor{block title}{bg=LightPink3}
+\begin{frame}
+\frametitle{進階雷本所}
+一個更進一步的約定可以於某些情況下區分達叫人是否有檔張，以此判斷3NT是否是一個可打的合約。於敵方插叫後，直接叫3NT是表示敵方花色無檔，先叫2NT轉3\Cs 後叫3NT是表示敵方花色有檔。同理，要問四張高花時，直接扣叫敵方花色是無檔，叫2NT轉3\Cs 後扣叫敵方花色是有檔。
+\begin{epl}
+\quad
+\Ss A852\quad
+\Hs A7\quad
+\Ds KT98\quad
+\Cs 972\quad\\
+這是上例的牌。1NT-(2\Hs)後為表示有檔，先叫2NT轉3\Cs 再扣叫3\Hs 問高花。但若\Hs A與一張小梅花交換則直接叫3\Hs 表示無檔。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\frametitle{史蒂曼被賭倍}
+永遠不會出。等出了再寫
+\end{frame}
+
+\begin{frame}
+\frametitle{傑可貝轉換被賭倍}
+永遠不會出。等出了再寫
+\end{frame}
+}
+
+\section{2NT開叫} \label{s:2NT開叫}
+
+\begin{frame}
+\frametitle{2NT開叫}
+基本上同1NT開叫。有史蒂曼、傑可貝轉換、德克薩斯轉換。有一個可選用的特約，可叫出低花牌，但出的頻率並不高，請見下頁。
+\end{frame}
+
+{
+\setbeamercolor{palette primary}{bg=LightPink1}
+\setbeamercolor{palette secondary}{bg=LightPink2}
+\setbeamercolor{palette tertiary}{bg=LightPink3}
+\setbeamercolor{title in head/foot}{bg=LightPink4}
+\setbeamercolor{itemize item}{fg=LightPink1}
+\setbeamercolor{block title}{bg=LightPink3}
+
+\begin{frame}
+\frametitle{2NT-3\Ss 轉換3NT}
+為了於2NT開叫後叫出低花牌組，我們設計一個3\Ss 特約，請同伴叫3NT。之後叫：
+\begin{itemize}
+    \item 4\Cs：六張以上梅花滿貫試探。後續開叫人應扣叫控制。
+    \item 4\Ds：六張以上方塊滿貫試探。後續開叫人應扣叫控制。
+    \item 4\Hs：兩低滿貫試探，短紅心。
+    \item 4\Ss：兩低滿貫試探，短黑桃。
+\end{itemize}
+\end{frame}
+}
+
+\section{低花開叫}
+
+\subsection{答叫}
+\begin{frame}
+\frametitle{答叫}
+主要要注意的如下：
+\begin{itemize}
+    \item 開叫1\Cs 後，若是持有4張高花與5-6張方塊且不到迫局力量，應先答叫高花。
+    \item 使用反序低花，加叫兩低花為迫局，加叫三低花為弱竄(約6-9)，1\Cs-2\Ds 與1\Ds-3\Cs 為低花配合之非平均牌邀請。
+    \item 反序低花永遠不會有四張高花。
+\end{itemize}
+\end{frame}
+
+\subsection{一蓋一答叫}
+\begin{frame}
+\frametitle{開叫人再叫}
+主要要注意的如下：
+\begin{itemize}
+    \item 再叫1NT並不保證平均牌。少數情況下有可能是5431牌型12-15點。
+    \item 1\Cs-1\Ds-1NT可以有四張高花。答叫人若是有四張高花而答叫1\Ds，應有迫局牌力，可於後面再對高花。
+    \item 承上，1\Cs-1\Ds-1M保證為非平均牌。
+    \item 1m-1\Hs-1NT保證沒有四張黑桃。
+    \item 再叫2低花保證6張(除了1\Cs-1\Ss 後拿0445應叫2\Cs)，1\Ds 開叫後再叫2\Cs 保證5張以上方塊4張以上梅花。
+\end{itemize}
+\end{frame}
+
+\begin{frame} \label{Two-Way Checkback}
+\frametitle{Two-Way Checkback}
+在一線開叫，一蓋一答叫，1NT再叫後，為了找尋高花配合以及處理各種束叫、邀請與迫局的牌，我們使用一個特約，名稱叫做雙路重詢(Two-Way Checkback)。原則如下：
+\begin{itemize}
+    \item \textcolor{blue}{2\Cs} 是Puppet到\textcolor{blue}{2\Ds}。
+    \item 任何邀請牌都叫\textcolor{blue}{2\Cs}。
+    \item 想尋求高花配合的迫叫成局牌叫\textcolor{blue}{2\Ds}。
+    \item 想束叫方塊的牌叫\textcolor{blue}{2\Cs}。
+    \item 想束叫梅花的牌叫\textcolor{blue}{2NT}，請同伴叫\textcolor{blue}{3\Cs}。
+    \item 想束叫高花的牌依然直接叫出。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+例如1m-1\Hs-1NT後：
+\begin{itemize}
+    \item \textcolor{blue}{2\Cs}：Puppet到\textcolor{blue}{2\Ds}。可能是要打2\Ds，或是任意邀請牌，將於下一圈自然叫出。
+    \item \textcolor{blue}{2\Ds}：GF，通常是尋求高花配合，也有可能是尋找滿貫，想進一步釐清牌情。後續開叫人如有3張\Hs 便叫2\Hs，沒有則自然叫。
+    \item 2\Hs：要打。
+    \item \textcolor{blue}{2NT}：Puppet到\textcolor{blue}{3\Cs}，要打3\Cs 的牌。
+\end{itemize}
+1m-1\Hs-1NT-\textcolor{blue}{2\Cs}-\textcolor{blue}{2\Ds}後：
+\begin{itemize}
+    \item PASS：要打2\Ds。
+    \item 2\Hs：5張\Hs 邀請。
+    \item 2NT：自然邀請。
+    \item 3m：自然邀請。
+    \item 3\Hs：6張\Hs 邀請。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+1m-1\Ss-1NT後：
+\begin{itemize}
+    \item \textcolor{blue}{2\Cs}：Puppet到\textcolor{blue}{2\Ds}。可能是要打2\Ds，或是任意邀請牌。
+    \item \textcolor{blue}{2\Ds}：GF。後續開叫人如有3張\Ss 便叫2\Ss，否則有4張\Hs 則叫2\Hs，都沒有則自然叫。
+    \item 2\Hs：5\Ss 4-5\Hs 束叫。
+    \item 2\Ss：要打。
+    \item \textcolor{blue}{2NT}：Puppet到\textcolor{blue}{3\Cs}，要打3\Cs 的牌。
+\end{itemize}
+1m-1\Ss-1NT-\textcolor{blue}{2\Cs}-\textcolor{blue}{2\Ds}後：
+\begin{itemize}
+    \item PASS：要打2\Ds。
+    \item 2\Hs/3\Hs：5\Ss 4/5\Hs 邀請。
+    \item 2\Ss/3\Ss：5/6張\Ss 邀請。
+    \item 2NT：自然邀請。
+    \item 3m：自然邀請。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{一些牌例}
+你持以下手牌，同伴開叫1\Cs，你答叫1\Ss，同伴再叫1NT。你現在要叫什麼呢？
+\begin{epl}
+\quad
+\Ss AK8642\quad
+\Hs 73\quad
+\Ds 543\quad
+\Cs 97\quad\\
+2\Ss。簡單再叫原高花為要打。
+\end{epl}
+\begin{epl}
+\quad
+\Ss A9864\quad
+\Hs K743\quad
+\Ds 543\quad
+\Cs 9\quad\\
+2\Hs。此牌王牌合約應較無王合約好打。我們可以叫2\Hs 表示5張黑桃4張以上紅心的弱牌，同伴將於PASS與2\Ss 中做選擇。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\frametitle{一些牌例}
+\begin{epl}
+\quad
+\Ss AK864\quad
+\Hs A74\quad
+\Ds 543\quad
+\Cs 94\quad\\
+\textcolor{blue}{2\Cs}轉\textcolor{blue}{2\Ds}後再叫2\Ss。本牌我們有邀請力量，可先叫2\Cs 轉2\Ds 後再叫2\Ss 來表示邀請。
+\end{epl}
+\begin{epl}
+\quad
+\Ss AQ86\quad
+\Hs A74\quad
+\Ds 543\quad
+\Cs J94\quad\\
+\textcolor{blue}{2\Cs}轉\textcolor{blue}{2\Ds}後再叫2NT。這是本來要自然邀請的牌，使用two way時應先叫2\Cs。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\frametitle{一些牌例}
+\begin{epl}
+\quad
+\Ss AK864\quad
+\Hs A764\quad
+\Ds A43\quad
+\Cs 9\quad\\
+\textcolor{blue}{2\Ds}。這是一手迫叫成局的牌，但是比起直接叫3NT，我們可以先叫2\Ds 聽聽看同伴是否有三張黑桃或是四張紅心。
+\end{epl}
+\begin{epl}
+\quad
+\Ss A864\quad
+\Hs 7\quad
+\Ds 43\quad
+\Cs K98764\quad\\
+\textcolor{blue}{2NT}。本牌我們想打梅花合約，但是2\Cs 是人為的轉2\Ds，因此打不到2\Cs 了，不過可以叫2NT轉換3\Cs。
+\end{epl}
+\end{frame}
+
+\begin{comment}
+{
+\setbeamercolor{palette primary}{bg=LightPink1}
+\setbeamercolor{palette secondary}{bg=LightPink2}
+\setbeamercolor{palette tertiary}{bg=LightPink3}
+\setbeamercolor{title in head/foot}{bg=LightPink4}
+\setbeamercolor{itemize item}{fg=LightPink1}
+\setbeamercolor{block title}{bg=LightPink3}
+
+
+\begin{frame}
+\frametitle{進階Two way}
+要改
+\begin{itemize}
+    \item 4\Cs：六張以上梅花滿貫試探。後續開叫人應扣叫控制。
+    \item 4\Ds：六張以上方塊滿貫試探。後續開叫人應扣叫控制。
+    \item 4\Hs：兩低滿貫試探，短紅心。
+    \item 4\Ss：兩低滿貫試探，短黑桃。
+\end{itemize}
+\end{frame}
+}
+\end{comment}
+
+\begin{frame} \label{第四門新花迫叫成局}
+\frametitle{第四門新花迫叫成局}
+在一線開叫，一蓋一答叫，開叫人簡單再叫新花後，此時對到第四門花色的機率已經微乎其微。因此，我們將第四門新花作為人為迫局的叫品。在第四門新花迫局後，開叫人如有三張答叫高花支持則可加叫高花，否則應叫出最自然的叫品。
+%\begin{rmk}
+%    在1\Cs-1\Ds-1\Hs 後，仍有可能配合黑桃。此時我們約定1\Ss 為自然四張黑桃迫叫一圈，\textcolor{blue}{2\Ss} 為第四門新花迫叫成局。
+%\end{rmk}
+\end{frame}
+
+\begin{frame} \label{第三門新花迫叫一圈}
+\frametitle{第三門新花迫叫成局}
+在一線開叫，一蓋一答叫，開叫人再叫原花後，我們約定最低的新花是人為叫品，表示有邀請以上牌力，通常是尋求高花配合。開叫人如有三張答叫高花支持則可叫2高花，否則應叫出最自然的叫品。
+\begin{rmk}
+    在1\Cs-1\Ss-2\Cs 後，根據上述，2\Ds 為人為邀請以上叫品。因此，若是迫局力量5\Ss4\Hs 想尋找紅心配合叫2\Ds 即可。2\Hs 則是5\Ss4-5\Hs 弱牌要束叫。
+\end{rmk}
+\end{frame}
+
+\begin{frame}
+\frametitle{倒叫後續}
+在一蓋一答叫後，若開叫人倒叫表示16點以上的力量，我們需要有一個系統來區分答叫人點力是否足夠迫局。以下是我們的約定：
+\begin{itemize}
+    \item 答叫人若有5張高花，不論點力範圍永遠叫出。
+    \item 若沒有5張高花，唯一一個示弱的叫品是第四門新花與2NT中較低者。
+    \item 其餘叫品均為迫局自然迫局，除了第四門新花並不保證牌組。
+\end{itemize}
+例如1\Cs-1\Ss-2\Ds 後：
+\begin{itemize}
+    \item 2\Ss：5張\Ss 任何牌。迫叫一圈。
+    \item \textcolor{blue}{2\Hs}：為第四門新花與2NT中較低者，是人為的示弱叫品。
+    \item 2NT/3\Cs/3\Ds：自然迫局。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+1\Ds-1\Ss-2\Hs 後：
+\begin{itemize}
+    \item 2\Ss：5張\Ss 任何牌。迫叫一圈。
+    \item \textcolor{blue}{2NT}：為第四門新花與2NT中較低者，是人為的示弱叫品。
+    \item \textcolor{blue}{3\Cs}：迫叫成局，並不一定有梅花。
+    \item 3\Ds/3\Hs：自然迫局。
+\end{itemize}
+在答叫人示弱後，開叫人原則為沒有越過三線開叫人原花者為不迫叫，其他叫品均為迫叫。若是答叫人再叫高花表示5張以上，則簡單加叫也為不迫叫。\\
+例如1\Cs-1\Ss-2\Ds-\textcolor{blue}{2\Hs}後，2\Ss、2NT與3\Cs 不迫叫，其他均迫局。1\Cs-1\Ss-2\Ds-2\Ss 後，2NT、3\Cs 與3\Ss 不迫叫，其他均迫局。
+\end{frame}
+
+\begin{frame}
+\frametitle{開叫人加叫高花}
+在1m-1M-2M後，後續同\ref{ss:高花加叫}。
+\begin{itemize}
+    \item \textcolor{blue}{2NT}：任何邀請。只有受邀與不受邀兩個選項。這麼做可以有效隱藏兩人牌情，從而增加防禦難度。
+    \item 新花色：自然滿貫試探。
+    \item 3NT：建議打。
+    \item 跳叫新花：Splinter。請見\ref{ss:Splinter}。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{開叫人再叫2NT}
+在一蓋一後開叫人再叫2NT後，我們約定\textcolor{blue}{3\Cs} 是詢問高花。\\
+1m-1\Hs-2NT後：
+\begin{itemize}
+    \item \textcolor{blue}{3\Cs}：詢問高花。一定有5張紅心。
+    \begin{itemize}
+        \item \textcolor{blue}{3\Ds}：有三張紅心和四張黑桃。
+        \item 3\Hs：有三張紅心。
+        \item 3\Ss：有四張黑桃。
+        \item 3NT：都沒有。
+    \end{itemize}
+    \item 3\Ds/4\Cs：自然的滿貫試探。
+    \item 3\Hs：6張以上紅心滿貫試探。請開叫人扣叫。
+    \item 3\Ss：44高花。
+    \item 3NT/4\Hs：要打。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+1m-1\Ss-2NT後：
+\begin{itemize}
+    \item \textcolor{blue}{3\Cs}：詢問高花。一定有5張黑桃。
+    \begin{itemize}
+        \item \textcolor{blue}{3\Ds}：有四張紅心和三張黑桃。
+        \item 3\Hs：有四張紅心。
+        \item 3\Ss：有三張黑桃。
+        \item 3NT：都沒有。
+    \end{itemize}
+    \item 3\Ds/4\Cs：自然的滿貫試探。
+    \item 3\Hs：55高花。
+    \item 3\Ss：6張以上黑桃滿貫試探。請開叫人扣叫。
+    \item 3NT/4\Ss：要打。
+\end{itemize}
+1\Cs-1\Ds-2NT後，僅\textcolor{blue}{3\Cs} 是尋找方塊配合，其他叫品皆為自然叫。
+\end{frame}
+
+\subsection{低花二蓋一}
+\begin{frame}
+\frametitle{反序低花}
+1\Ds-2\Cs 為迫叫成局。後續如下：
+\begin{itemize}
+    \item 2NT：12-14或18-19的平均牌或4441單張梅花。
+    \item 2\Ds：非平均牌，五張以上方塊。
+    \item 2\Hs/2\Ss/3\Cs：非平均牌，所叫花色有四張以上。需要有額外力量(約15+)。
+    \item 3\Ds：15點以上，6張以上方塊。
+    \item \textcolor{blue}{3\Hs/3\Ss}：Splinter。請見\ref{ss:Splinter}。
+\end{itemize}
+\end{frame}
+
+\subsection{反序低花}
+\begin{frame}
+\frametitle{反序低花}
+反序低花後續相當自然。開叫人若為平均牌則叫2NT，否則便叫出自己的牌組。只要是叫新花色便保證是非平均牌。跳叫為Splinter (請見\ref{ss:Splinter})。
+\end{frame}
+
+\subsection{被插叫之後續} \label{ss:被插叫之後續}
+\begin{frame}
+\frametitle{敵方迫伴賭倍}
+在敵方迫伴賭倍後，我們若持有最低限答叫點力則沒有義務要叫牌，因為開叫人必定再有一次叫牌機會，所以我們不怕同伴拿好牌時丟局。我們叫牌調整如下：
+\begin{itemize}
+    \item 一蓋一答叫不變，仍為4張以上迫叫一圈。
+    \item 1NT為8-10點。6-7點無高花無需叫牌。
+    \item 二蓋一答叫是自然的，但改為只迫叫一圈。
+    \item 簡單加叫與跳加叫均約為6-9點，差別在張數不同。
+    \item 10點以上的偏平均牌若無適合迫叫叫品可再賭倍。
+    \item 跳叫新花為自然弱牌，類似阻擊開叫。請見\ref{s:弱二開叫}與\ref{s:更高階的阻擊開叫}。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{敵方蓋叫花色}
+若是敵方簡單蓋叫或是跳蓋叫了花色，我們原則如下：
+\begin{itemize}
+    \item 簡單叫一線新花為6點以上，迫叫一圈。除1\Cs-(1\Ds)後叫一線高花僅需4張，其餘情況均為5張以上。
+    \item 簡單叫二線新花為10點以上，迫叫一圈。
+    \item 簡單叫三線新花為12點以上，迫叫成局。
+    \item 跳叫新花均為弱跳叫。
+    \item 加叫與跳叫開叫人花色均為約6-9點。
+    \item 1NT/2NT/3NT為8-10/10-11/12-14，敵花色有擋。
+    \item 賭倍為負性賭倍，通常有未叫高花。請見\ref{ss:負性賭倍}。
+    \item 扣叫敵方花色為邀請以上力量，同伴花色有支持。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{敵方蓋叫1NT}
+在敵方蓋叫1NT之後，敵方已承諾15點以上的力量，我方要有成局便是相當困難的事情。因此我們的叫牌將著重於爭搶部分合約，而減少建設性。請見以下：
+\begin{itemize}
+    \item 若有10點以上，可處罰賭倍。我方已有22點，1NT合約應難以達成。
+    \item 加叫與跳加叫同伴花色均為6-9點。
+    \item 二線新花為6-9點，通常六張以上，不迫叫。
+    \item 跳叫新花為弱跳叫。
+\end{itemize}
+\end{frame}
+
+\section{高花開叫}
+
+\subsection{答叫}
+\begin{frame}
+\frametitle{答叫}
+主要要注意的如下：
+\begin{itemize}
+    \item 1NT答叫為半迫叫，6-11點。開叫人非常低限的平均牌可以PASS。
+    \item 二蓋一答叫為迫叫成局，2\Hs/2\Ds/2\Cs 分別保證5/5/2張。
+    \item 加叫高花為8-9點三張以上之支持(通常剛好三張)。
+    \item 2NT/\textcolor{blue}{3\Cs}/\textcolor{blue}{3\Ds}/3M為柏根加叫，表示4張以上支持，點力分別為12+/10-11/7-9/0-6。開叫人若叫新花均為滿貫試探的扣叫。
+    \item 雙跳叫新花為12-14點的Splinter。請見\ref{ss:Splinter}。
+\end{itemize}
+\end{frame}
+
+\subsection{一蓋一答叫}
+
+\begin{frame}
+\frametitle{一蓋一答叫}
+以下為一些注意事項：
+\begin{itemize}
+    \item 在1\Hs-1\Ss-1NT後，我們同樣使用Two-Way Checkback。請見第\ref{Two-Way Checkback}頁。
+    \item 在1\Hs-1\Ss-2\Cs/2\Ds 後，第四門新花(2\Ds/3\Cs)為迫叫成局，開叫人應叫出最自然的叫品。請見第\ref{第四門新花迫叫成局}頁。
+    \item 在1\Hs-1\Ss-2\Hs 後，3\Cs 與3\Ds 均為自然的迫叫成局。
+    \item 在1\Hs-1\Ss-2\Ss 後，後續同\ref{ss:高花加叫}。
+    \item 在1\Hs-1\Ss-2NT後，\textcolor{blue}{3\Cs}為尋找黑桃配合。開叫人有三張黑桃可叫3\Ss，否則應叫3NT。
+\end{itemize}
+\end{frame}
+
+\subsection{半迫叫1NT}
+\begin{frame}
+\frametitle{半迫叫1NT}
+因為二蓋一答叫為迫叫成局，無法一蓋一答叫的6-11點均需叫1NT。這是一個半迫叫的叫品，開叫人持12-13點平均牌可PASS，否則應維持叫牌。後續原則如下：
+\begin{itemize}
+    \item PASS為非常低限的平均牌。
+    \item 順叫新花為12-17點，跳叫新花為18-21點，均為自然叫。
+    \item 再叫高花為12-14點，跳叫高花為15-17點，六張以上。
+    \item 1\Hs-1NT-2\Ss 為迫叫成局。
+    \item 2NT為18-19平均牌。
+\end{itemize}
+\end{frame}
+
+\subsection{二蓋一迫叫成局}
+\begin{frame}
+\frametitle{二蓋一迫叫成局}
+在二蓋一迫叫成局之後，開叫人再叫原則如下：
+\begin{itemize}
+    \item 若是1\Ss-2\Hs，開叫人有三張紅心支持應立即叫出。
+    \item 叫二線原花以下的新花為4張以上任意力量。
+    \item 再叫二線原花為沒有可叫出的四張牌組，不承諾任何額外的東西。
+    \item 2NT為18-19平均牌。
+    \item 叫二線原花以上的二線或三線新花為4張以上，有額外力量。
+    \item 除1\Ss-2\Hs 外，加叫同伴花色通常為四張支持，且有額外力量(約15+)。
+\end{itemize}
+在找到高花配合之後，因為兩人點力範圍皆較寬，為了區分力量我們使用速達原則，也就是跳叫成局表示爛牌，而加叫到三線表示較好的牌(約15+)。例如1\Ss-2\Hs 後，3\Hs 表示紅心支持好牌，4\Hs 表示低限牌力。
+\end{frame}
+
+
+\begin{frame}
+\frametitle{一些牌例}
+以下牌例，你開叫1\Hs，同伴答叫2\Cs，你要再叫什麼？
+\begin{epl}
+\quad
+\Ss 852\quad
+\Hs AQJ52\quad
+\Ds KQ3\quad
+\Cs 97\quad\\
+2\Hs。二蓋一後回到原花並不保證任何額外的牌型或力量。這只是簡單的說我們沒有什麼特別的東西。
+\end{epl}
+\begin{epl}
+\quad
+\Ss 852\quad
+\Hs AQJ52\quad
+\Ds KQ53\quad
+\Cs 9\quad\\
+2\Ds。叫二線原花以下的叫品不需要額外力量，如有可叫的四張牌組就應該叫出。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\begin{epl}
+\quad
+\Ss KQ53\quad
+\Hs AQJ52\quad
+\Ds 852\quad
+\Cs 9\quad\\
+2\Hs。2\Ss 已經越過了二線原花，需要本牌並不持有的額外力量。我們不需要怕錯過黑桃配合，因為同伴若有四張黑桃可於2\Hs 後叫2\Ss。
+\end{epl}
+\begin{epl}
+\quad
+\Ss KQ53\quad
+\Hs AQJ52\quad
+\Ds A52\quad
+\Cs 9\quad\\
+2\Ss。有了額外力量，便可以叫2\Ss 了。
+\end{epl}
+\begin{epl}
+\quad
+\Ss 9\quad
+\Hs AQJ52\quad
+\Ds 852\quad
+\Cs KQ53\quad\\
+2\Hs。除了1\Ss-2\Hs 以外，加叫同伴花色均需額外力量。同伴下一圈若是叫2NT或2\Ss，我們便可以叫3\Cs 來表示配合。這手牌若是將\Ds 8改為\Ds A就可以叫3\Cs。
+\end{epl}
+\end{frame}
+
+\subsection{高花加叫} \label{ss:高花加叫}
+\begin{frame}
+\frametitle{高花加叫}
+在1M-2M之後，我們約定如下：
+\begin{itemize}
+    \item \textcolor{blue}{2NT}：任何邀請。只有受邀與不受邀兩個選項。這麼做可以有效隱藏兩人牌情，從而增加防禦難度。
+    \item 新花色：自然滿貫試探。
+    \item 3NT：建議打。
+    \item 跳叫新花：Splinter。請見\ref{ss:Splinter}。
+\end{itemize}
+\end{frame}
+
+\subsection{傑可貝2NT} \label{ss:傑可貝2NT}
+\begin{frame}
+\frametitle{傑可貝2NT}
+1M-\textcolor{blue}{2NT}是表示四張以上高花支持，迫叫成局力量。後續為三短四長：
+\begin{itemize}
+    \item 3線新花：所叫花色單張或缺門。
+    \item 4線新花：所叫花色5張以上。
+    \item 4M：無短門，低限點力，約12-14。
+    \item 3NT：無短門，中限點力，約15-17。
+    \item 3M：無短門，18點以上。
+\end{itemize}
+當開叫人報出短門後，答叫人應計算手中有效力量有多少，而決定是否滿貫試探。詳情請見\ref{ss:Splinter}。
+\end{frame}
+
+\subsection{被插叫之後續}
+\begin{frame}
+\frametitle{被插叫之後續}
+對方插叫後，基本上同\ref{ss:被插叫之後續}。
+\end{frame}
+
+\section{2\Cs 開叫}
+
+\begin{frame}
+\frametitle{2\Cs 開叫之答叫與後續發展}
+\textcolor{blue}{2\Cs} 開叫為22點以上平均牌，或是迫叫成局非平均牌。答叫如下：
+\begin{itemize}
+    \item \textcolor{blue}{2\Ds}：一個等待叫。不符合以下叫品的牌。
+    \item 2M：6點以上，五張以上，所叫牌組AKQ中應有兩張以上。後續均為自然。
+    \item 3m：6點以上，六張以上，所叫牌組AKQJT中應有三張以上。後續均為自然。
+\end{itemize}
+\textcolor{blue}{2\Cs}-\textcolor{blue}{2\Ds}後，開叫人若是非平均牌可自然叫出牌組。若為平均牌或4441，22-24點可叫2NT，25-27可叫3NT，28-30可叫4NT，以此類推。\\
+\textcolor{blue}{2\Cs}-\textcolor{blue}{2\Ds}-2NT後續同開叫2NT。請見\ref{s:2NT開叫}。\\
+\textcolor{blue}{2\Cs}-\textcolor{blue}{2\Ds}-3NT後續為\textcolor{blue}{4\Cs}問高花，\textcolor{blue}{4\Ds}/\textcolor{blue}{4\Hs}為轉換。
+\end{frame}
+
+\begin{frame}
+\frametitle{對抗插叫}
+若是敵方賭倍，所有叫品都保持原來含意。在敵方插叫之後，兩人之PASS均為迫叫。若是開叫人下家蓋叫，答叫人叫新花為6點以上自然好牌組，PASS為3點以上迫叫成局，賭倍為0-2點。
+\end{frame}
+
+\section{弱二開叫} \label{s:弱二開叫}
+
+\begin{frame}
+\frametitle{二線開叫之原則與答叫}
+2\Ds、2\Hs、2\Ss 為弱二開叫，6張以上，4-10點。牌組品質與力量應依據身價與位置做調整，第三家可為五張。第四家請不要開叫弱二。更多竄叫的觀念請見第\ref{更高線位的開叫}頁。\\
+\quad
+\Ss KJTxxx\quad
+\Hs xx\quad
+\Ds xxx\quad
+\Cs xx\quad\\
+此牌為一二家無身價時開叫2\Ss 的低限。若是有身價旁門應再多一張K，或是黑桃牌組改為KQJxxx。\\
+答叫如下：
+\begin{itemize}
+    \item 新花均為自然迫叫一圈。
+    \item 加叫到任何線位均不迫叫。根據總墩數定律，通常持三張支持可加一線，持四張支持可加兩線。開叫人不應該主動再叫牌。
+    \item \textcolor{blue}{2NT}為人為叫品，詢問開叫人牌情。請見下頁。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{奧古斯特詢問叫}
+同伴開叫弱二後，\textcolor{blue}{2NT}為人為的詢問叫，詢問開叫人牌組品質與力量。開叫人回答如下：
+\begin{itemize}
+    \item \textcolor{blue}{3\Cs}：低限力量，爛牌組。
+    \item \textcolor{blue}{3\Ds}：低限力量，好牌組。
+    \item \textcolor{blue}{3\Hs}：高限力量，爛牌組。
+    \item \textcolor{blue}{3\Ss}：高限力量，好牌組。
+    \item \textcolor{blue}{3NT}：AKQ帶頭的堅強牌組。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{對抗插叫}
+若是敵方賭倍，所有叫品都保持原來含意。敵方蓋叫花色後，賭倍為處罰，新花仍迫叫一圈，若2NT可用則2NT仍為詢問叫。
+\begin{rmk}
+通常我們在低線位不使用處罰賭倍，賭倍多被用來做人為含意，如迫伴等。但是同伴開叫弱二後，他的牌型與點力已經十分明確，且通常不會有第二門牌組，實在沒有理由迫伴。更加有可能的是答叫人拿著一手好牌，要追殺敵方不合時宜的蓋叫，又或是蓋叫人剛好叫到答叫人的牌組。
+\end{rmk}
+\end{frame}
+
+\section{更高階的阻擊開叫} \label{s:更高階的阻擊開叫}
+
+\begin{frame}
+\frametitle{更高線位的開叫}
+原則上，3線為7張，4線為8張，5線為9張，力量與牌組品質與長度均應依身價與位置做調整。答叫人加叫均為不迫叫，成局以下新花為自然迫叫成局。敵方插叫後加叫仍不迫叫，成局以下新花仍為迫叫成局，賭倍同樣為處罰。
+\end{frame}
+
+\begin{frame} \label{更高線位的開叫}
+\begin{rmk}
+在我們決定是否竄叫時，應該考量身價與位置。以身價來說，品質應為有對無>有對有>無對無>無對有。這很好理解：風險越高，竄叫品質應該要越好。\\
+再來，以位置來說，應該為第四家>第二家>第一家>第三家。首先第四家如果拿到弱牌是無需叫牌的，PASS收掉即可，因此第四家的竄叫應為建設性的，帶有提前競叫的意味。再來，當你在第三家時，你竄叫時阻塞到的一定是第四家的敵方；而在第一家時，你有$\frac{2}{3}$的機會塞到敵方，$\frac{1}{3}$的機會塞到同伴；而第二家時塞到敵方與同伴的機會則各半。因此，塞到同伴的機率越高，竄叫品質理當越好。\\
+\end{rmk}
+\end{frame}
+
+\section{滿貫叫牌} \label{s:滿貫叫牌}
+
+\begin{frame}
+在滿貫叫牌這章中，我們將講一些滿貫叫牌的觀念，以及一些工具。首先，必須清楚的一件事情是，一個好的滿貫，必須符合積極條件以及消極條件。積極條件指的是力量足夠，贏墩來源足夠，有辦法吃到12副牌。而消極條件指的是，不可以有兩個快失墩，也就是在一開始就被對方拔兩副牌。\\
+達成積極條件的方式有很多種。最簡單的就是，當兩手牌合計33點以上，我們便認定有足夠力量吃12副牌(當然33點時有可能在某一門缺AK而被連拔兩副，然而此種情況機率實在太低)。而達37點時，則可以吃到13副牌。若是有足夠的贏墩來源(長門贏墩、王吃贏墩等)，點力要求便隨之下降，通常若有一門62配合且可吃通，或是兩人在一門上有九張王牌配合，點力有30點時便應該嘗試滿貫。此外，在王牌合約中，若是其中一人有單張或是缺門，則因為可以利用王吃增加贏墩，點力要求又隨之降低，這點將在\ref{ss:Splinter}說明。
+\end{frame}
+
+\subsection{RKCB} \label{ss:RKCB}
+\begin{frame}
+\frametitle{RKCB}
+在確認力量足夠之後，我們必須檢查消極條件是否達成，也就是會不會有兩個快失墩。很明顯的，缺兩隻A是不行的。另外，王牌K的地位也很重要。假設今天一副牌缺王牌AK，那當然必丟兩副牌沒有問題；如果一副牌缺王牌K與旁門A，那麼完成合約的機會不會好過一個偷牌。接著，王牌Q也是非常重要的一張牌，在沒有王牌Q的情況下，王牌上面有失墩的機會會大大變高。為了確定這些關鍵張是否足夠，我們會使用一個特約，名叫羅馬關鍵張詢問叫(簡稱RKCB)。在這個詢問叫中，關鍵張指的是4張A與王牌K，一共5張關鍵張。一個好的滿貫，關鍵張應符合以下兩種情況之一：
+\begin{enumerate}
+    \item 5張關鍵張全齊。
+    \item 缺一張關鍵張，並且有王牌Q。
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+RKCB特約詳述如下，在確認王牌之後，\textcolor{blue}{4NT}是針對該花色為王牌的詢問叫，回答如下：
+\begin{itemize}
+    \item \textcolor{blue}{5\Cs}：我有1或4張關鍵張。
+    \item \textcolor{blue}{5\Ds}：我有0或3張關鍵張。
+    \item \textcolor{blue}{5\Hs}：我有2或5張關鍵張，且沒有王牌Q。
+    \item \textcolor{blue}{5\Ss}：我有2或5張關鍵張，且有王牌Q。
+\end{itemize}
+在\textcolor{blue}{5\Cs}與\textcolor{blue}{5\Ds}回答後，詢問者叫最低非束叫的叫品是詢問是否有王牌Q。回答為回到王牌為沒有王牌Q，叫其他叫品表示有王牌Q。\\
+詢問者應使用詢問到的資訊，來決定是否足夠叫滿貫。\\
+以下舉一些例子說明。
+\end{frame}
+
+\begin{frame}
+\frametitle{一些牌例}
+\begin{epl}
+\quad N\quad
+\Ss KQJ52\quad
+\Hs 864\quad
+\Ds A42\quad
+\Cs K9\quad\\
+\quad S\quad
+\Ss 85\quad
+\Hs KQJT64\quad
+\Ds KQ\quad
+\Cs AQ9\quad\\
+叫牌過程為：\qquad
+\begin{tabular}{|c|c|c|c|}
+    \hline
+    N&1\Ss&4\Hs&\textcolor{blue}{5\Cs}\\
+    \hline
+    S&2\Hs&\textcolor{blue}{4NT}&5\Hs\\
+    \hline
+\end{tabular}\\
+兩人同意紅心後，南家已知力量足夠，便以\textcolor{blue}{4NT}詢問關鍵張，得知缺兩個關鍵張後，只能停在五線。如本例將北家大牌\Ss KQJ改為\Ss A，則改為回答\textcolor{blue}{5\Hs}，南家聽到缺一個關鍵張且有王牌Q便可叫小滿貫。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\begin{epl}
+\quad N\quad
+\Ss KQJ8432\quad
+\Hs 95\quad
+\Ds 762\quad
+\Cs T\quad\\
+\quad S\quad
+\Ss A5\quad
+\Hs AKQ6\quad
+\Ds KQ83\quad
+\Cs A52\quad\\
+叫牌過程為：\qquad
+\begin{tabular}{|c|c|c|c|}
+    \hline
+    N&3\Ss&\textcolor{blue}{5\Cs}&\textcolor{blue}{6\Ss}\\
+    \hline
+    S&\textcolor{blue}{4NT}&\textcolor{blue}{5\Ds}&\\
+    \hline
+\end{tabular}\\
+此例南家4NT為同意黑桃王牌的RKCB。\textcolor{blue}{5\Cs}表示1或4個關鍵張(是哪個呢好難猜歐)，此時南家知道缺一個關鍵張，所以必須要有王牌Q才可以叫小滿貫。因此他以最低非王牌的叫品，也就是\textcolor{blue}{5\Ds}，來表示詢問同伴是否有王牌Q。北家若無\Ss Q就應回到\textcolor{blue}{5\Ss}，南家將會PASS。本牌北家持有\Ss Q，因此叫\textcolor{blue}{6\Ss}來表示。
+\end{epl}
+\end{frame}
+
+\subsection{控制力叫牌} \label{ss:控制力叫牌}
+\begin{frame}
+\frametitle{控制力叫牌}
+除了缺兩個關鍵張以外，另一個在一開始就丟兩墩的可能性是在某一門連續被提吃兩副牌。要避免這件事情發生，我們需要在每個旁門都有控制。控制指的就是可以避免在那一門花色上被連吃兩副的東西，也就是A、K、單張、缺門。在對到王牌開始滿貫試探之後，四線上的花色通常都是表示自己有那一門花色上的控制，若是沒有叫則表示自己沒有該門的控制。以下我們舉一些例子。
+\end{frame}
+
+\begin{frame}
+\begin{epl}
+\quad N\quad
+\Ss AKQJ64\quad
+\Hs A8\quad
+\Ds 762\quad
+\Cs A5\quad\\
+\quad S\quad
+\Ss 9875\quad
+\Hs KQ32\quad
+\Ds Q8\quad
+\Cs KQ2\quad\\
+叫牌過程為：\qquad
+\begin{tabular}{|c|c|c|c|}
+    \hline
+    N&1\Ss&\textcolor{blue}{3\Ss}&\textcolor{blue}{4\Hs}\\
+    \hline
+    S&\textcolor{blue}{2NT}&\textcolor{blue}{4\Cs}&4\Ss\\
+    \hline
+\end{tabular}\\
+此牌中兩人黑桃配合後，已有足夠力量嘗試滿貫。然而，兩人皆擔心方塊上連掉兩副牌。因此，南家先叫\textcolor{blue}{4\Cs}表示他有梅花控制，而方塊與紅心上的情況則未知。此時北家若有方塊控制就應該叫\textcolor{blue}{4\Ds}，但是他並沒有方塊控制，而是有紅心控制，因此他叫\textcolor{blue}{4\Hs}。南家聽到這個訊息之後，得知方塊上有兩個快失墩，因此不會有滿貫，而束叫於四線。\\
+本牌中若將北家\Hs A改為\Ds A，他將於\textcolor{blue}{4\Cs}後叫\textcolor{blue}{4\Ds}，而南家即可快樂的RKCB了。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\begin{epl}
+\quad N\quad
+\Ss AQJ64\quad
+\Hs K8\quad
+\Ds AQ72\quad
+\Cs 62\quad\\
+\quad S\quad
+\Ss K87\quad
+\Hs AQT932\quad
+\Ds K5\quad
+\Cs QJ\quad\\
+叫牌過程為：\qquad
+\begin{tabular}{|c|c|c|c|}
+    \hline
+    N&1\Ss&3\Ds&\textcolor{blue}{4\Ds}\\
+    \hline
+    S&2\Hs&3\Ss&4\Ss\\
+    \hline
+\end{tabular}\\
+此牌中兩人黑桃配合後，北家叫\textcolor{blue}{4\Ds}是表示有方塊控制，沒有梅花控制，紅心則未知。南家聽到後便清楚梅花上有兩個快失墩，所以束叫於四線。\\
+本牌北家\Ds A若改為\Cs A，他將於3\Ss 後叫\textcolor{blue}{4\Cs}，南家聽到梅花控制後即可RKCB。
+\end{epl}
+\end{frame}
+
+\subsection{Splinter} \label{ss:Splinter}
+\begin{frame}
+\frametitle{Splinter}
+以下內容涉及到如何判斷兩手牌力量是否足夠。為了方便說明，我們先來看兩個牌例：
+\begin{enumerate}
+    \item \quad N\quad
+    \Ss AQJ64\quad
+    \Hs KQ8\quad
+    \Ds A72\quad
+    \Cs 32\quad\\
+    \quad S\quad
+    \Ss K873\quad
+    \Hs A654\quad
+    \Ds KQ94\quad
+    \Cs 7\quad\\
+    \item \quad N\quad
+    \Ss AQJ64\quad
+    \Hs 32\quad
+    \Ds A72\quad
+    \Cs KQ8\quad\\
+    \quad S\quad
+    \Ss K873\quad
+    \Hs A654\quad
+    \Ds KQ94\quad
+    \Cs 7\quad\\
+\end{enumerate}
+這兩手牌當中，南家的手牌是一樣的，而北家的手牌除了紅心與梅花交換以外也是一樣的。但是，第一手牌的黑桃小滿貫幾乎是鐵打的；第二手牌則需要方塊33，為不太好的小滿貫。造成這個結果的原因是因為南家單張的牌組(梅花)，在北家的配合情況。
+\end{frame}
+
+\begin{frame}
+續上頁。注意到第一手牌中，北家在南家單張的花色上面沒有長點；而第二手牌中，北家在南家單張的花色上面拿了KQ兩張大牌。打王牌合約時，在同伴短門花色上面拿大牌通常不是一件好事(除單張對A)，這是因為你的大牌的力量與同伴短門王吃的力量重複了。以本例來說，第二手牌中北家\Cs KQ的力量幾乎完全浪費了。這就導致這兩副牌雖然點力相同，卻有截然不同的命運。\\
+那麼，已知同伴有特定一門單張時，我們怎麼知道力量是否足夠呢？假設同伴單張那門會掉一副牌，那麼其他門花色就不能再有失墩。在這個情況下，我們需要兩手牌在其他三門合計有27點，就有足夠的把握去叫小滿貫。這個原則適用於兩人有九張以上王牌配合的情況。所有報出短門且有九張配合後，都可以利用這種方式計算力量是否足夠。
+\end{frame}
+
+\begin{frame}
+\begin{example}
+\quad
+\Ss AKQJ6\quad
+\Hs KQJ2\quad
+\Ds 83\quad
+\Cs 32\quad\\
+你開叫1\Ss，同伴叫\textcolor{blue}{4\Hs}，表示四張以上黑桃支持，12-14點，紅心單張或缺門。你現在要叫什麼？
+\end{example}
+\begin{ans}
+4\Ss。聽到同伴短門紅心後，紅心上的力量幾乎完全浪費了。我們可以算出兩手牌紅心以外力量為22-24點(自己10+同伴12-14)，遠不足所需的27，故應該束叫。若是同伴改叫4\Cs 或4\Ds，紅心大牌變得有用，兩手牌有效力量就有了28-30，我們就可以叫\textcolor{blue}{4NT}詢問關鍵張了。
+\end{ans}
+\end{frame}
+
+\begin{frame}
+\begin{example}
+\quad
+\Ss AJT6\quad
+\Hs KQJ\quad
+\Ds 983\quad
+\Cs KJ4\quad\\
+你同伴開叫1\Ss，你叫\textcolor{blue}{2NT}(請見\ref{ss:傑可貝2NT})，你同伴叫3\Ds，表示單張或缺門方塊。你現在要叫什麼？
+\end{example}
+\begin{ans}
+4NT。同伴單張牌組(方塊)以外共有27點以上，力量已經足夠了。
+\end{ans}
+在傑可貝2NT後同伴報出短門後，我們可以通過計算手上的有效力量為多少來決定如何叫牌。當有效力量為15點以上時，表示力量已達所需的27點，便可直接RKCB；當有效力量約為12-14點時，此時我們不確定力量是否足夠，可以扣叫，來表示同伴如有一些多於力量便可行動。當有效力量為9-11點時，我們可以叫Non-serious 3NT(請見\ref{Non-serious 3NT})，而當有效力量更少時則應該直接束叫。
+\end{frame}
+
+\subsection{Non-serious 3NT} \label{Non-serious 3NT}
+\begin{frame}
+在一些迫叫成局的情況下，同伴難以區分我們的力量。例如1\Ss-2\Ds-2\Ss-3\Ss 後，按照常規叫牌開叫人僅有叫4\Ss 表示低限牌力，或是扣叫來表示好牌。但是，很多時候僅有兩個範圍並不足夠，並且叫4\Ss 將同伴嘗試滿貫的空間完全塞死了。為了解決這個問題，我們使用一個特約，名叫Non-serious 3NT。使用這個特約必須符合兩個前提：
+\begin{enumerate}
+    \item 當前叫序已迫叫成局。
+    \item 兩人已在三線以前同意高花為王牌。
+\end{enumerate}
+若達成這兩個條件即可使用此特約。使用方法如下：
+\begin{itemize}
+    \item 束叫四線高花表示最差的牌：低限力量且沒有任何旁門控制。
+    \item 叫3NT是表示並非最差的牌，但是也不是很好的牌，需要同伴有些額外力量才能嘗試滿貫。
+    \item 越過3NT在四線扣叫是表示一手非常好的牌，對上同伴低限的牌也可以嘗試滿貫。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+例如你開叫1\Ss，同伴答叫2\Cs，你叫2\Ss，同伴叫3\Ss。你拿以下手牌：
+\begin{enumerate}
+    \item \quad
+    \Ss KQJ64\quad
+    \Hs QJ8\quad
+    \Ds QJ2\quad
+    \Cs Q2\quad\\
+    \item \quad
+    \Ss KQJ654\quad
+    \Hs A83\quad
+    \Ds Q7\quad
+    \Cs K2\quad\\
+    \item \quad
+    \Ss KQJ654\quad
+    \Hs AQ3\quad
+    \Ds Q7\quad
+    \Cs K2\quad\\
+\end{enumerate}
+持第一牌，低限點力且沒有旁門控制，我們束叫4\Ss。持第二牌，並非最差的牌，但並不足夠自己嘗試滿貫，我們可以叫3NT來表示這個牌力。持第三牌，即使同伴低限我們也有滿貫興趣，我們便可直接扣叫4\Cs。
+\end{frame}
+
+\section{防禦性叫牌}
+\begin{frame}
+\frametitle{對一線開叫之直接位置蓋叫}
+當對方開叫後，我們的叫牌稱之為防禦性叫牌。以下為敵方開叫一線花色後，直接位置蓋叫時之原則：
+\begin{itemize}
+    \item 一線蓋叫約為8-15點，5張以上牌組。更強的牌應先睹倍。
+    \item 二線蓋叫約為12-17點5張，或10-15點6張以上牌組。更強的牌應先睹倍。
+    \item 跳蓋叫為弱牌，與阻擊開叫類似。請見\ref{s:弱二開叫}與\ref{s:更高階的阻擊開叫}。
+    \item 蓋叫1NT為15-18點平均牌，敵方花色有檔。於平衡位置則調整為11-14點，這是因為同伴容易拿好牌而無適合叫品。
+    \item 賭倍為迫伴賭倍，請同伴於未叫花色中選擇。請見\ref{ss:迫伴賭倍}。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{對竄叫之蓋叫}
+當敵方開叫阻擊叫後：
+\begin{itemize}
+    \item 二線蓋叫約為12-17點5張，或10-15點6張以上牌組。
+    \item 三線蓋叫約為15-17點5張，或12-17點6張以上牌組。
+    \item 跳蓋叫為強牌！這是因為敵方開叫阻擊叫後，已知敵方力量較少，我們再去阻塞的效益太低了。跳蓋叫是表示比簡單蓋叫更好的牌，要六張以上牌阻。
+    \item 若敵方開叫弱二，蓋叫2NT為16-18點平均牌，敵方花色有檔，蓋叫3NT為19-23點。
+    \item 若敵方開叫三線，蓋叫3NT為寬範圍，約16-23點平均牌，敵方花色有檔。
+    \item 賭倍為迫伴賭倍，請同伴於未叫花色中選擇。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{同伴蓋叫後}
+當同伴蓋叫後：
+\begin{itemize}
+    \item 新花均為自然迫叫一圈，5張以上牌組，至少有些許的成局興趣。
+    \item 1NT/2NT/3NT為10-15/13-15/16-18點，敵方花色有檔。
+    \item 加叫均為6-9點，不迫叫。
+    \item 扣叫表示10點以上，有配合的好牌。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{對方開叫1NT後}
+在對方開叫1NT後我們使用Landy特約。這個特約的原理是，當對方開叫強無王時，他們大部分時候都可以做成1NT合約。此時如果我們有足夠力量以及牌型，則根據總墩數定律我們應可爭搶一個二線合約來打。持非平均牌競叫時又以持有高花尤為重要。因此我們使用\textcolor{blue}{2\Cs}來表示持有兩門高花。\\
+\begin{itemize}
+    \item 賭倍：有力量。15點以上任意牌。
+    \item \textcolor{blue}{2\Cs}：54以上兩高，約10-14點。
+    \item 2\Ds/2\Hs/2\Ss：自然，通常有六張，約10-14點。
+    \item \textcolor{blue}{2NT}：55以上兩低，約10-14點。
+    \item 3x：弱跳叫，基本上同開叫3x的牌。請見\ref{s:更高階的阻擊開叫}。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{同伴賭倍1NT後}
+我們看一下對於這些插叫的後續發展。同伴賭倍1NT後，他保證15點以上的任意牌，而牌型未知。其中，他最常見的牌就是15-17點的平均牌。此時，如果我們有足夠力量防禦，即可PASS，將這個賭倍轉為處罰。接著，當拿弱牌的時候，如果是平均牌也不要輕易逃跑，只有在拿一門長牌組的弱牌時，才應該叫出來。我們看幾個例子，以下牌例，左敵家開叫1NT，同伴賭倍，右敵家PASS，你要叫什麼？
+\begin{epl}
+\quad
+\Ss KQ762\quad
+\Hs 864\quad
+\Ds 542\quad
+\Cs Q9\quad\\
+PASS。我方已有22點以上，1NT合約應不會活。
+\end{epl}
+\end{frame}
+
+\begin{frame}
+\begin{epl}
+\quad
+\Ss 762\quad
+\Hs 864\quad
+\Ds 987542\quad
+\Cs 9\quad\\
+2\Ds。看起來1NTX要超很多墩。同伴為正常15-17平均牌時，2\Ds 似乎是個不錯的落腳點。
+\end{epl}
+
+\begin{epl}
+\quad
+\Ss 5432\quad
+\Hs 32\quad
+\Ds 432\quad
+\Cs 5432\quad\\
+我的建議是PASS。1NTX應該防不動，但是沒有理由認為任何一個二線合約結果會比1NTX好。上一牌中，我們有相當程度的把握方塊有配合。然而本牌中，任何一個二線花色都未必有配合。
+\end{epl}
+若是同伴賭倍1NT後，右敵家叫了牌，此時賭倍為有邀請以上力量，並不保證特定牌型。這個時候的情況就類似同伴開叫強無王而下家插叫，我們可以使用雷本所特約。請參見第\ref{1NT被蓋叫二線花色}頁。
+\end{frame}
+
+\begin{frame}
+\frametitle{同伴插叫\textcolor{blue}{2\Cs} 後}
+當同伴插叫\textcolor{blue}{2\Cs} 表示兩高後，我們可以選擇一個高花打，或是叫\textcolor{blue}{2\Ds}來詢問同伴哪門花色比較好。跳叫高花應為邀請。
+\begin{epl}
+\quad
+\Ss K72\quad
+\Hs 864\quad
+\Ds A542\quad
+\Cs 954\quad\\
+\textcolor{blue}{2\Ds}。我們希望打到同伴5張那門高花。
+\end{epl}
+\begin{epl}
+\quad
+\Ss KQ72\quad
+\Hs 864\quad
+\Ds A542\quad
+\Cs 95\quad\\
+2\Ss。本牌若多一張A即可叫3\Ss 邀請。
+\end{epl}
+\end{frame}
+
+\section{各種賭倍與再賭倍}
+
+\subsection{迫伴賭倍} \label{ss:迫伴賭倍}
+\begin{frame}
+\frametitle{迫伴賭倍}
+敵方開叫一線花色時，賭倍是迫伴賭倍，表示希望同伴選一門牌組。原則上應有開叫點力，若是開叫低花，高花應有43以上；若是開叫高花，則另外一門高花應有四張以上。當牌型非常好(4441或4450)時，約10點即可賭倍。賭倍也有可能是一手比蓋叫強的強牌，準備賭倍後再叫出牌組。對迫伴賭倍的回答如下：
+\begin{itemize}
+    \item 叫一線新花為0-7點，自然叫。
+    \item 簡單叫二線新花為0-9點自然叫。
+    \item 跳叫二線新花為8-11點，4張以上。
+    \item 1NT/2NT為8-10/11-12點。
+    \item 扣叫敵方花色為迫叫成局任何牌。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+若是敵方開叫為竄叫，線位越高所需的力量便越多。牌型偏平均的情況下，對弱二迫伴賭倍需要有開叫力量，而對三線以上開叫賭倍應有15點以上。同樣的，若牌型好則點力要求可適度降低。\\
+另外，迫伴賭倍通常打到4\Hs，而對4\Ss 以上賭倍為力量(對4\Ss 迫伴則為4NT)。當然，線位越高，所能保證的牌型就越少。\\
+敵方一開一答之後，賭倍亦為迫伴賭倍，應有開叫力量且剩餘兩門44以上。(1x)-P-(2x)-X與(1x)-P-(1NT)-X同樣為對敵方開叫花色之迫伴賭倍。
+\end{frame}
+
+\subsection{負性賭倍} \label{ss:負性賭倍}
+\begin{frame}
+\frametitle{負性賭倍}
+在同伴開叫，敵方插叫後，答叫人位置的賭倍稱之為負性賭倍。大原則為：若有一門未叫高花，賭倍通常有那門高花4張；若有兩門未叫高花，賭倍通常兩門高花都有4張；若兩門高花都已叫過，則賭倍通常會有兩門低花。細節如下：
+\begin{itemize}
+    \item 1\Cs-(1\Ds)-X永遠有44高花，6點以上。
+    \item 1m-(1\Hs)-X永遠有恰4張黑桃(5張以上可叫1\Ss)，6點以上。
+    \item 1m-(1\Ss)-X永遠有4張以上紅心，6點以上。
+    \item 1\Hs-(1\Ss)-X通常有44以上低花，6點以上。也有可能是好牌沒有適當叫品。
+    \item 1\Ds-(2\Cs)-X與1\Cs-(2\Ds)-X通常會有44以上高花(43勉強可接受)，8點以上。也有可能是好牌沒有適當叫品。
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\begin{itemize}
+    \item 敵方蓋叫二線以上時，賭倍便不一定保證牌型，有可能只是一手好牌而無其他適合的叫品。
+    \item 原則上負性賭倍適用於敵方插叫3\Hs 以下。同樣的，線位越高越難保證牌型。對3\Ss 以上的賭倍僅為力量。
+    \item 對一線蓋叫負性賭倍需6點以上，對二線蓋叫負性賭倍需8點以上，對三線蓋叫負性賭倍需10點以上。
+\end{itemize}
+\end{frame}
+
+\subsection{支持性賭倍}
+\begin{frame}
+\frametitle{支持性賭倍}
+在我們開叫(也許左敵家插叫)，同伴一蓋一答叫高花，右敵家加入叫牌後，我們可以使用賭倍或再賭倍來表示同伴花色有剛好三張支持。這在競叫中時常會成為重要的情報，幫助同伴判斷是否應該競叫。只要賭倍後，同伴可以回到二線花色，就是支持性賭倍的使用時機。例如以下幾個叫序：
+\begin{enumerate}
+    \item 1m-1\Hs-(1\Ss)-X
+    \item 1m-1\Ss-(2\Hs)-X
+    \item 1m-(1\Hs)-1\Ss-(2\Hs)-X
+    \item 1m-(1\Hs)-1\Ss-(2\Cs)-X
+    \item 1m-1M-(1NT)-X
+\end{enumerate}
+賭倍均為支持性賭倍。1m-1M-(X)-XX亦為支持性再賭倍。
+\end{frame}
+
+\begin{frame}
+至於1m-1\Hs-(2\Ss)-X則不是支持性賭倍，因為答叫人無法回到2\Hs。\\
+1\Cs-1\Ds-(1\Hs/1\Ss)-X也不是支持性賭倍。答叫人必須答叫高花才有支持性賭倍。這兩個賭倍應為迫伴性質。
+也許會有疑問，上面叫序3和4中，答叫人已保證5張黑桃，我有三張支持不是直接加叫即可？答案是即使確定有配合，區分8張配合以及9張配合仍然有用。同伴很容易利用這個資訊知道應不應該在三線競叫，以及是否應該叫成局。\\
+當開叫人做支持性賭倍後，他只表明同伴花色有剛好三張支持，並沒有說自己的牌力與其他牌情。此時答叫人應假設開叫人為低限牌力(約11-15)，而做出自然的叫品。原則為回到開叫人與答叫人花色均不迫叫，1NT為自然不迫叫，2NT為自然邀請，賭倍、扣叫、叫新花色均為迫叫。答叫人束叫後，開叫人若有多餘力量應繼續叫牌。
+\end{frame}
+
+\subsection{最大值賭倍}
+\begin{frame}
+\frametitle{最大值賭倍}
+有些時候，當我方已有配合，而敵方插叫後，我們可以使用賭倍來表示邀請。例如：1\Ss-2\Ss-(3\Hs)後，此時我們若是叫3\Ss 應為競叫，沒有邀請的意思。那麼此時的邀請牌便可以叫賭倍。類似的情況還有1\Cs-(1\Hs)-1\Ss-(2\Hs)-2\Ss-(3\Hs)-X等。
+\end{frame}
+
+\section{防禦信號}
+
+\begin{frame}
+\frametitle{防禦信號}
+\begin{itemize}
+    \item 不論是對抗無王合約或是王牌合約，從連續張中首攻時(對抗無王合約時通常應有2.5連續張)均攻最大張。
+    \item 從沒有大牌的牌組首攻時，雙張中攻較大張，三張以上攻第二大。
+    \item 從非連續大牌帶頭的牌組首攻時，雙張中攻較大張，三張中攻最小張，四張以上攻第四大牌。
+    \item 後續引牌基本上原則相同。
+    \item 態度與張數信號均為反信號。
+    \item 墊牌信號為反信號。
+\end{itemize}
+\end{frame}
+
+\appendix
+
+\section{編輯紀錄}
+
+\begin{frame}
+\begin{itemize}
+    \item 2026/10/26：
+    \begin{itemize}
+        \item 第三門新花改為邀請以上
+        \item 新增支持性賭倍、最大值賭倍、防禦信號
+        \item 新增Two-way、二蓋一牌例
+        \item 將walsh刪除
+    \end{itemize}
+    \item 2026/10/27：
+    \begin{itemize}
+        \item 加入walsh(左右腦互博)
+        \item 修改1\Cs-1\Ds-1\Hs 後續
+        \item 1NT-2\Cs-2\Hs-3\Ss 改為Splinter，配合紅心GF改至2\Ss
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\end{document}
