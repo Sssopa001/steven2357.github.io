@@ -10,6 +10,9 @@ class Question {
 var Q = [];
 Q[0] = new Question(1, "MR", "♤A93 ♡K ♢QT932 ♧JT86", "- - 1H P \n ?", "1n");
 Q[1] = new Question(2, "1o1", "♤K65 ♡A54 ♢J6 ♧KJ943", "1C P 1S P \n ?", "1n");
+
+//標記用
+
 var Qu = [];
 
 var x = 0;
