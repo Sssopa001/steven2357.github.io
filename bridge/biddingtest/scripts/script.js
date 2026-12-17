@@ -8,10 +8,10 @@ class Question {
   }
 }
 var Q = [];
-Q[0] = new Question(1, "MR", "♤A93 ♡K ♢QT932 ♧JT86", "- - 1H P \n ?", "1n");
-Q[1] = new Question(2, "1o1", "♤K65 ♡A54 ♢J6 ♧KJ943", "1C P 1S P \n ?", "1n");
+Q[0] = new Question(1, "MR", "♤A93 ♡K ♢QT932 ♧JT86", ["- - 1H P", "?"], "1n");
+Q[1] = new Question(2, "1o1", "♤K65 ♡A54 ♢J6 ♧KJ943", ["1C P 1S P", "?"], "1n");
 
-//標記用
+//標記用2
 
 var Qu = [];
 
@@ -47,10 +47,9 @@ function menu() {
 function printQuestion() {
   printLine("目前連擊數：" + String(combo));
   printLine("你的手牌為 " + Qu[x].hand);
-  var biddings = Qu[x].bidding.split("\n");
   printLine("叫牌過程為");
-  for (i = 0; i < biddings.length; i = i + 1) {
-    printLine(biddings[i]);
+  for (i = 0; i < Qu[x].bidding.length; i = i + 1) {
+    printLine(Qu[x].bidding[i]);
   }
   printLine("你現在要叫什麼呢？(無王請填N，PASS請填P，賭倍請填X，再賭倍請填XX，大小寫均可，輸入0可退出答題)")
   return;
