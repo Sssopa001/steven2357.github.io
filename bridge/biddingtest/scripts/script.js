@@ -54,7 +54,8 @@ function printQuestion() {
   for (i = 0; i < Qu[x].bidding.length; i = i + 1) {
     printLine(Qu[x].bidding[i]);
   }
-  printLine("你現在要叫什麼呢？(無王請填N，PASS請填P，賭倍請填X，再賭倍請填XX，大小寫均可，輸入0可退出答題)")
+  printLine("你現在要叫什麼呢？");
+  printLine("無王請填N，PASS請填P，賭倍請填X，再賭倍請填XX，大小寫均可，輸入0可退出答題");
   return;
 }
 
