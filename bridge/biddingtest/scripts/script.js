@@ -1,3 +1,4 @@
+var version = "1.01";
 class Question {
   constructor(index, category, hand, bidding, answer) {
     this.index = index;
@@ -10,8 +11,10 @@ class Question {
 var Q = [];
 Q[0] = new Question(1, "MR", "♤A93 ♡K ♢QT932 ♧JT86", ["- - 1H P", "?"], "1n");
 Q[1] = new Question(2, "1o1", "♤K65 ♡A54 ♢J6 ♧KJ943", ["1C P 1S P", "?"], "1n");
+Q[2] = new Question(3, "1o1", "♤AQ76 ♡Q2 ♢J94 ♧AJ64", ['1C P 1H P', '?'], "1s");
+Q[3] = new Question(4, "1o1", "♤A7 ♡AKJ42 ♢K87 ♧KT7", ['1H P 1S P', '?'], "2n");
 
-//標記用2
+//標記用4
 
 var Qu = [];
 
@@ -38,7 +41,7 @@ function printLine(text, className = '') {
 //回首頁
 function menu() {
   gs = 0;
-  printLine("叫牌答題亡 v1.0");
+  printLine("叫牌答題亡 v"+version);
   printLine("請選擇模式！");
   printLine("1：練習模式");
 }
