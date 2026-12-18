@@ -56,7 +56,6 @@ function printQuestion() {
     printLine(Qu[x].bidding[i]);
   }
   printLine("你現在要叫什麼呢？");
-  printLine("無王請填N，PASS請填P，賭倍請填X，再賭倍請填XX，大小寫均可，輸入0可退出答題");
   return;
 }
 
@@ -107,6 +106,7 @@ cmdInput.addEventListener('keydown', function(e) {
         maxcombo = 0;
         correct = 0;
         wrong = 0;
+        printLine("無王請填N，PASS請填P，賭倍請填X，再賭倍請填XX，大小寫均可，輸入0可退出答題");
         printQuestion();
         return;
       }
