@@ -13,8 +13,9 @@ Q[0] = new Question(1, "MR", "♤A93 ♡K ♢QT932 ♧JT86", ["- - 1H P", "?"], 
 Q[1] = new Question(2, "1o1", "♤K65 ♡A54 ♢J6 ♧KJ943", ["1C P 1S P", "?"], "1n");
 Q[2] = new Question(3, "1o1", "♤AQ76 ♡Q2 ♢J94 ♧AJ64", ['1C P 1H P', '?'], "1s");
 Q[3] = new Question(4, "1o1", "♤A7 ♡AKJ42 ♢K87 ♧KT7", ['1H P 1S P', '?'], "2n");
+Q[4] = new Question(5, "1o1", "♤J ♡AJ5 ♢Q9765 ♧A983", ['1D P 1S P', '?'], "2c");
 
-//標記用4
+//標記用5
 
 var Qu = [];
 
@@ -55,7 +56,6 @@ function printQuestion() {
     printLine(Qu[x].bidding[i]);
   }
   printLine("你現在要叫什麼呢？");
-  printLine("無王請填N，PASS請填P，賭倍請填X，再賭倍請填XX，大小寫均可，輸入0可退出答題");
   return;
 }
 
@@ -67,7 +67,7 @@ cmdInput.addEventListener('keydown', function(e) {
     if (!ip) return;
 
     //顯示使用者剛才輸入的指令
-    printLine(`> ${ip}`);
+    printLine(`You > ${ip}`);
     cmdInput.value = '';
     const cmd = ip.toLowerCase();
 
@@ -106,6 +106,7 @@ cmdInput.addEventListener('keydown', function(e) {
         maxcombo = 0;
         correct = 0;
         wrong = 0;
+        printLine("無王請填N，PASS請填P，賭倍請填X，再賭倍請填XX，大小寫均可，輸入0可退出答題");
         printQuestion();
         return;
       }
