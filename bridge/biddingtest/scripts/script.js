@@ -67,7 +67,7 @@ cmdInput.addEventListener('keydown', function(e) {
     if (!ip) return;
 
     //顯示使用者剛才輸入的指令
-    printLine(`> ${ip}`);
+    printLine(`You > ${ip}`);
     cmdInput.value = '';
     const cmd = ip.toLowerCase();
 
