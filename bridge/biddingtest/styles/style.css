@@ -40,3 +40,6 @@ body {
   .error { color: #FF5555; }
   .success { color: #55FF55; }
   .info { color: #55FFFF; }
+#terminal {
+  padding-bottom: 40vh;
+}
