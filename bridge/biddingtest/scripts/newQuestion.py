@@ -6,12 +6,14 @@ with open(r"bridge\biddingtest\scripts\script.js", "r", encoding="utf-8") as f:
 
 match = re.search(r"//標記用(\d+)", x)
 number = int(match.group(1))
-category=choicebox("類別", "", ["MR", "mR", "1o1", "1o1c", "1N"])
+category=choicebox("類別", "", ["MR", "mR", "1o1", "1o1c", "1N", "lead"])
 hand=f"♤{enterbox("S")} ♡{enterbox("H")} ♢{enterbox("D")} ♧{enterbox("C")}"
 bidding=[]
 t=""
 while True:
     t1=enterbox(f"輸入叫牌。目前叫牌為：\n{t}")
+    if t1=="":
+        break
     bidding.append(t1)
     if t1=="?":
         break

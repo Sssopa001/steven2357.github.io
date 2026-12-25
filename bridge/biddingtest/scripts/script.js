@@ -14,8 +14,9 @@ Q[1] = new Question(2, "1o1", "♤K65 ♡A54 ♢J6 ♧KJ943", ["1C P 1S P", "?"]
 Q[2] = new Question(3, "1o1", "♤AQ76 ♡Q2 ♢J94 ♧AJ64", ['1C P 1H P', '?'], "1s");
 Q[3] = new Question(4, "1o1", "♤A7 ♡AKJ42 ♢K87 ♧KT7", ['1H P 1S P', '?'], "2n");
 Q[4] = new Question(5, "1o1", "♤J ♡AJ5 ♢Q9765 ♧A983", ['1D P 1S P', '?'], "2c");
+Q[5] = new Question(6, "lead", "♤K2 ♡9754 ♢8753 ♧KT5", ['- 1D P 1S', 'P 3S P 4S', 'AP'], "c5");
 
-//標記用5
+//標記用6
 
 var Qu = [];
 
@@ -55,7 +56,13 @@ function printQuestion() {
   for (i = 0; i < Qu[x].bidding.length; i = i + 1) {
     printLine(Qu[x].bidding[i]);
   }
-  printLine("你現在要叫什麼呢？");
+  if (Qu[x].category=="lead") {
+    printLine("你現在要首攻什麼呢？");
+  } else {
+    printLine("你現在要叫什麼呢？");
+  }
+  
+  
   return;
 }
 
@@ -130,7 +137,7 @@ cmdInput.addEventListener('keydown', function(e) {
         correct = correct + 1;
       }
       else {
-        printLine("答錯了！");
+        printLine(`答錯了！答案是${Qu[x].answer}`);
         combo = 0;
         wrong = wrong + 1;
       }
