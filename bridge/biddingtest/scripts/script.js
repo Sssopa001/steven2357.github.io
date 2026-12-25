@@ -31,6 +31,8 @@ const cmdInput = document.getElementById('cmd-input');
 var gs = 0;
 document.body.addEventListener('click', () => cmdInput.focus());
 
+var trashtalk = ["答錯了！", "不要再搞了！"]
+
 //輸出
 function printLine(text, className = '') {
   const div = document.createElement('div');
@@ -137,7 +139,7 @@ cmdInput.addEventListener('keydown', function(e) {
         correct = correct + 1;
       }
       else {
-        printLine(`答錯了！答案是${Qu[x].answer}`);
+        printLine(`${trashtalk[Math.floor(Math.random() * trashtalk.length)]}答案是${Qu[x].answer}`);
         combo = 0;
         wrong = wrong + 1;
       }
