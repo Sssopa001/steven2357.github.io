@@ -31,7 +31,9 @@ Q[18] = new Question(19, "lead", "♤AT52 ♡86542 ♢95 ♧83", ['- - - 1N', 'P
 Q[19] = new Question(20, "lead", "♤AQT7 ♡KQ95 ♢QT82 ♧6", ['- - - 1C', 'X AP'], "c6");
 Q[20] = new Question(21, "lead", "♤832 ♡QJT72 ♢A875 ♧2", ['- - - 1S', 'P 2S P 4S', 'AP'], "c2");
 Q[21] = new Question(22, "lead", "♤86 ♡982 ♢AK73 ♧8542", ['- 1C 1S 2H', 'P 4H AP'], "da");
-  Q[24] = new Question(25, "lead", "♤85 ♡K52 ♢A853 ♧Q764", ['- - - 1H', 'P 1S P 1N', 'P 3N AP'], "c4");
+Q[22] = new Question(23, "lead", "♤J52 ♡AQT8 ♢QJT9 ♧63", ['- - - 1S', 'P 2C P 2H', 'P 2S P 3H', 'P 4S AP'], "s2");
+Q[23] = new Question(24, "lead", "♤KJ2 ♡76 ♢98532 ♧JT9", ['- 1C P 1H', 'P 3C P 3H', 'P 4H AP'], "s2");
+Q[24] = new Question(25, "lead", "♤85 ♡K52 ♢A853 ♧Q764", ['- - - 1H', 'P 1S P 1N', 'P 3N AP'], "c4");
 Q[25] = new Question(26, "None", "♤T863 ♡J2 ♢AQT8 ♧954", ['- - - 1N', 'P 3N AP'], "s8");
 Q[26] = new Question(27, "lead", "♤Q953 ♡64 ♢Q976 ♧KT8", ['- - - 1N', 'P 3N AP'], "s3");
 Q[27] = new Question(28, "lead", "♤T97 ♡Q52 ♢T95 ♧8643", ['- - - 1C', 'P 1H P 1N', 'P 2N P 3N', 'AP'], "dt");
@@ -55,15 +57,10 @@ Q[44] = new Question(45, "lead", "♤843 ♡JT ♢AJ95 ♧KT72", ['- - - 1S', 'P
 Q[45] = new Question(46, "lead", "♤7 ♡KQT ♢T985 ♧96432", ['- - - 1H', 'P 2H P 4H', 'AP'], "dt");
 Q[46] = new Question(47, "lead", "♤JT95 ♡A72 ♢8 ♧T8743", ['- - - 1H', 'P 2H P 4H', 'AP'], "d8");
 Q[47] = new Question(48, "lead", "♤743 ♡KJ52 ♢84 ♧QT96", ['- - - 1N', 'P 2C P 2S', 'P 4S AP'], "d8");
-Q[48] = new Question(49, "lead", "♤865 ♡973 ♢7542 ♧AQ9", ['- - - 1H', 'P 2H 2S 4H', 'AP'], "s6");
-Q[49] = new Question(50, "lead", "♤752 ♡96 ♢JT73 ♧KQJ4", ['- - 1S 2H', '2S 3H P 4H', 'AP'], "ck");
-Q[50] = new Question(51, "lead", "♤732 ♡T872 ♢643 ♧KQ5", ['- - - 1S', 'P 2D P 3S', 'P 4S P 4N', 'P 5D P 6S', 'AP'], "ck");
-Q[51] = new Question(52, "lead", "♤732 ♡T872 ♢643 ♧K54", ['- - - 1S', 'P 2D P 3S', 'P 4S P 4N', 'P 5D P 6S', 'AP'], "c4");
-Q[52] = new Question(53, "lead", "♤J74 ♡652 ♢AT93 ♧T98", ['- - - 1H', 'P 2N(4+H GF) P 3H', 'P 4H P 4N', 'P 5H P 6H', 'AP'], "ct");
-Q[53] = new Question(54, "lead", "♤J74 ♡QJ2 ♢A653 ♧T98", ['- - - 1H', 'P 2N(4+H GF) P 3H', 'P 4H P 4N', 'P 5H P 6H', 'AP'], "da");
-Q[54] = new Question(55, "lead", "♤KJ2 ♡76 ♢98532 ♧JT9", ['- 1C P 1H', 'P 3C P 3H', 'P 4H AP'], "s2");
+Q[48] = new Question(49, "lead", "♤T863 ♡J2 ♢AQ98 ♧954", ['- 1C P 2N', 'P 3N AP'], "s8");
+Q[49] = new Question(50, "lead", "♤K74 ♡54 ♢T9873 ♧A62", ['- 1C P 1H', 'P 3C P 3H', 'P 4H P 4N', 'P 5D P 6H', 'AP'], "s4");
 
-//標記用55
+//標記用
 
 var Qu = [];
 
